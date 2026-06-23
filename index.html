@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>経営者タイプ診断 〜あなたをアニメの主人公に例えると？〜</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#fff;--text:#333;--red:#C8102E;--red-light:#fff0f0;--gray:#4A4A4A;--light:#f5f5f5;--border:#e0e0e0;--shadow:0 2px 12px rgba(0,0,0,.08)}
+body{font-family:'Hiragino Sans','Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100dvh}
+.container{max-width:480px;margin:0 auto;padding:16px}
+
+/* Hero */
+.hero{text-align:center;padding:48px 16px 32px}
+.hero-badge{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;letter-spacing:.5px;margin-bottom:16px}
+.hero h1{font-size:26px;font-weight:900;letter-spacing:1px;margin-bottom:8px}
+.hero h1 span{color:var(--red)}
+.hero-sub{font-size:14px;color:var(--gray);margin-bottom:24px}
+.hero-meta{font-size:12px;color:#999;display:flex;justify-content:center;gap:16px}
+.hero-meta span::before{content:'';display:inline-block;width:6px;height:6px;background:var(--red);border-radius:50%;margin-right:6px;vertical-align:middle}
+
+/* Progress */
+.progress-wrap{position:sticky;top:0;background:var(--bg);padding:12px 16px;z-index:10;border-bottom:1px solid var(--border)}
+.progress-bar{height:4px;background:var(--light);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;background:var(--red);border-radius:2px;transition:width .4s ease}
+.progress-text{font-size:11px;color:#999;text-align:right;margin-top:4px}
+
+/* Question */
+.question-card{padding:24px 0;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.q-number{font-size:13px;font-weight:700;color:var(--red);margin-bottom:8px}
+.q-text{font-size:18px;font-weight:700;margin-bottom:20px;line-height:1.5}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt-btn{display:block;width:100%;text-align:left;padding:14px 16px;background:var(--bg);border:1.5px solid var(--border);border-radius:12px;font-size:15px;cursor:pointer;transition:all .2s;font-family:inherit;color:var(--text)}
+.opt-btn:active,.opt-btn:hover{border-color:var(--red);background:var(--red-light);transform:scale(.98)}
+.opt-btn .opt-label{font-weight:700;color:var(--red);margin-right:8px}
+
+/* Result */
+.result{text-align:center;padding:32px 0;animation:fadeUp .5s ease}
+.result-badge{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;margin-bottom:16px}
+.result-char{width:200px;height:200px;margin:0 auto 20px;border-radius:50%;overflow:hidden;border:4px solid var(--red);display:flex;align-items:center;justify-content:center;background:var(--light)}
+.result-char svg{width:160px;height:160px}
+.result-type{font-size:28px;font-weight:900;margin-bottom:4px}
+.result-type span{color:var(--red)}
+.result-catch{font-size:14px;color:var(--gray);margin-bottom:24px;font-style:italic}
+.result-section{text-align:left;background:var(--light);border-radius:16px;padding:20px;margin-bottom:16px}
+.result-section h3{font-size:14px;font-weight:700;color:var(--red);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.result-section ul{list-style:none;padding:0}
+.result-section li{font-size:14px;padding:4px 0;padding-left:16px;position:relative}
+.result-section li::before{content:'';position:absolute;left:0;top:11px;width:6px;height:6px;background:var(--red);border-radius:50%}
+.result-courage{text-align:center;background:linear-gradient(135deg,var(--red),#e8384f);color:#fff;border-radius:16px;padding:24px;margin-bottom:16px}
+.result-courage h3{font-size:13px;opacity:.8;margin-bottom:4px}
+.result-courage .courage-name{font-size:22px;font-weight:900}
+.result-msg{background:var(--light);border-radius:16px;padding:20px;margin-bottom:24px;text-align:left;font-size:14px;line-height:1.8}
+.result-msg h3{font-size:14px;font-weight:700;color:var(--red);margin-bottom:8px}
+
+/* CTA */
+.cta-box{background:linear-gradient(135deg,#1a1a1a,#333);color:#fff;border-radius:16px;padding:28px 20px;text-align:center;margin-bottom:16px}
+.cta-box h3{font-size:16px;font-weight:700;margin-bottom:12px}
+.cta-box p{font-size:13px;opacity:.8;margin-bottom:4px;line-height:1.6}
+.cta-box ul{list-style:none;text-align:left;padding:12px 0;font-size:13px}
+.cta-box li{padding:3px 0;padding-left:20px;position:relative}
+.cta-box li::before{content:'✓';position:absolute;left:0;color:var(--red);font-weight:700}
+.cta-btn{display:inline-block;background:var(--red);color:#fff;font-size:16px;font-weight:700;padding:14px 32px;border-radius:30px;text-decoration:none;margin-top:16px;border:none;cursor:pointer;transition:transform .2s}
+.cta-btn:hover{transform:scale(1.03)}
+.cta-time{font-size:11px;color:#aaa;margin-top:8px}
+
+/* Share */
+.share-row{display:flex;gap:10px;justify-content:center;margin:20px 0}
+.share-btn{padding:10px 20px;border-radius:10px;border:none;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .2s}
+.share-btn:hover{transform:scale(1.05)}
+.share-btn.x{background:#000;color:#fff}
+.share-btn.line{background:#06C755;color:#fff}
+.share-btn.save{background:var(--gray);color:#fff}
+
+/* Retry */
+.retry-btn{display:block;margin:16px auto;padding:12px 24px;border:2px solid var(--border);border-radius:12px;background:var(--bg);font-size:14px;font-weight:700;cursor:pointer;color:var(--gray);font-family:inherit}
+
+/* Combo */
+.combo-badge{font-size:13px;color:var(--gray);margin-bottom:4px}
+
+/* Score bar */
+.score-bars{margin-top:24px;text-align:left}
+.score-bar-item{margin-bottom:8px}
+.score-bar-label{font-size:12px;font-weight:700;color:var(--gray);margin-bottom:2px;display:flex;justify-content:space-between}
+.score-bar-track{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.score-bar-val{height:100%;background:var(--red);border-radius:3px;transition:width .6s ease}
+
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<div class="container" id="app">
+  <!-- Hero -->
+  <div class="hero" id="heroScreen">
+    <div class="hero-badge">AIKASU PRESENTS</div>
+    <h1>経営者タイプ<span>診断</span></h1>
+    <p class="hero-sub">〜あなたをアニメの主人公に例えると？〜</p>
+    <div class="hero-meta"><span>12問</span><span>約3分</span></div>
+    <br>
+    <button class="cta-btn" onclick="startQuiz()" style="font-family:inherit">診断をはじめる</button>
+  </div>
+
+  <!-- Quiz -->
+  <div id="quizScreen" class="hidden">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText"></div>
+    </div>
+    <div id="questionArea"></div>
+  </div>
+
+  <!-- Result -->
+  <div id="resultScreen" class="hidden"></div>
+</div>
+
+<script>
+const questions=[
+{q:"会社を前に進める時、最も近いものは？",opts:["自分が先頭に立つ","戦略を描く","優秀な人に任せる","新しい挑戦を仕掛ける","今ある強みを磨く","次世代へ繋ぐことを考える"]},
+{q:"経営で一番気になることは？",opts:["自分が動かないと進まない","右腕不足","エース依存","変化不足","現状維持への不安","承継不安"]},
+{q:"社員に最も期待することは？",opts:["熱量","経営視点","成果","挑戦","安定運営","未来への責任"]},
+{q:"新しい施策を始める時、あなたは？",opts:["自分で始める","計画する","一番できる人に任せる","大胆に変える","慎重に進める","将来を考えて判断する"]},
+{q:"会社の成長を止める要因は？",opts:["社長依存","幹部不足","エース依存","変化不足","過去の成功体験","承継課題"]},
+{q:"最も手放しにくいものは？",opts:["現場","意思決定","エース人材","変革の主導権","成功パターン","理念や歴史"]},
+{q:"理想の会社は？",opts:["仲間が集まる会社","幹部が強い会社","エースが育つ会社","挑戦が続く会社","安定して利益を出す会社","次世代へ続く会社"]},
+{q:"最も不安なのは？",opts:["自分がいない未来","右腕不在","エース離脱","時代変化","競争力低下","後継者不足"]},
+{q:"会社の強みは？",opts:["ビジョン","戦略","人材","変革力","安定感","文化や理念"]},
+{q:"今、伸ばしたい力は？",opts:["任せる力","頼る力","信じる力","変わる力","手放す力","託す力"]},
+{q:"次の1年で取り組みたいことは？",opts:["社長依存脱却","幹部育成","再現性構築","第二創業","権限委譲","承継準備"]},
+{q:"次のステージへ進む鍵は？",opts:["任せること","頼ること","信じること","変わること","手放すこと","託すこと"]}
+];
+
+const labels=["A","B","C","D","E","F"];
+const types=[
+{name:"開拓王",courage:"任せる勇気",hero:"夢へ向かって突き進む主人公",catch:"誰よりも先頭を走り、道なき道を切り拓く。",strengths:["ビジョンが強い","人を惹きつけるカリスマ性","行動が速い","挑戦を恐れない"],issues:["自分でやりすぎる","仕組み化が弱い","社長依存になりやすい"],msg:"あなたの情熱と行動力は最大の武器です。次のステージは「任せる」ことで、組織にその情熱を伝播させること。一人の限界を超えた時、会社は飛躍します。"},
+{name:"将軍",courage:"頼る勇気",hero:"組織を率いる戦略家",catch:"冷静な頭脳と強い意志で、勝利への道筋を描く。",strengths:["戦略的思考力","強い責任感","勝ち筋を描ける","組織を動かす力"],issues:["一人で抱えすぎる","右腕が育たない","相談相手がいない"],msg:"あなたの戦略眼は経営の要です。しかし、一人で全てを背負う必要はありません。「頼る」勇気を持つことで、あなたの戦略はさらに研ぎ澄まされます。"},
+{name:"エース依存",courage:"信じる勇気",hero:"最強メンバーに支えられるチーム型主人公",catch:"人を見る目で最高のチームを作る、慧眼の持ち主。",strengths:["人を見る目がある","成果主義","優秀な人材を活かす力","結果にこだわる"],issues:["属人化しやすい","再現性が不足する","エース離脱リスク"],msg:"優秀な人材を見極める力は素晴らしい。次は「信じる」こと。エース以外のメンバーの成長を信じ、組織全体の底上げに取り組む時です。"},
+{name:"突破者",courage:"変わる勇気",hero:"現状を壊し未来を切り開く変革者",catch:"常識を疑い、新しい世界を切り拓く破壊と創造の人。",strengths:["強い危機感","挑戦を楽しめる","未来志向","変革を恐れない"],issues:["社長だけが先に行く","組織との温度差","変革疲れ"],msg:"あなたの変革力は会社の未来を切り拓きます。大切なのは、組織と共に「変わる」こと。一人で走りすぎず、チームを巻き込む変革が最も強い。"},
+{name:"守護者",courage:"手放す勇気",hero:"長年築いた王国を守るベテラン主人公",catch:"積み上げた実績と信頼で、会社の土台を支える重鎮。",strengths:["安定経営の実績","強い責任感","品質へのこだわり","信頼の厚さ"],issues:["過去の成功体験への執着","変化への対応が遅い","権限委譲が進まない"],msg:"あなたが築いた安定基盤は何よりの資産です。次のステージは「手放す」こと。守るべきものと手放すべきものを見極め、次の成長を解き放ちましょう。"},
+{name:"継承者",courage:"託す勇気",hero:"想いを未来へ繋ぐ継承者",catch:"理念と文化を次世代へ繋ぎ、永続する組織を創る人。",strengths:["理念を大切にする","長期視点","強い責任感","文化を育てる力"],issues:["後継者が見つからない","次世代育成の遅れ","未来への漠然とした不安"],msg:"理念を大切にする姿勢は、会社の最大の財産です。「託す」勇気を持つことで、あなたの想いは次の世代に受け継がれ、会社は永続します。"}
+];
+
+const charSVGs=[
+// 開拓王 - ルフィ風（麦わら帽子・赤いベスト・大きな笑顔・傷跡）
+`<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+<circle cx="80" cy="68" r="28" fill="#FFD5C2"/>
+<!-- 麦わら帽子 -->
+<ellipse cx="80" cy="42" rx="38" ry="10" fill="#F4D03F" stroke="#D4AC0D" stroke-width="1.5"/>
+<path d="M48 42 Q48 18 80 14 Q112 18 112 42" fill="#F4D03F" stroke="#D4AC0D" stroke-width="1.5"/>
+<rect x="52" y="30" width="56" height="6" rx="3" fill="#C8102E"/>
+<!-- 黒髪（帽子の下から） -->
+<path d="M52 48 Q50 55 52 62" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M108 48 Q110 55 108 62" stroke="#1a1a1a" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M56 46 Q54 52 58 56" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M104 46 Q106 52 102 56" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" fill="none"/>
+<!-- 傷跡（左目の下） -->
+<line x1="66" y1="60" x2="68" y2="66" stroke="#C8102E" stroke-width="1.5" stroke-linecap="round"/>
+<!-- 目 -->
+<circle cx="70" cy="64" r="4" fill="#1a1a1a"/><circle cx="71" cy="63" r="1.5" fill="#fff"/>
+<circle cx="90" cy="64" r="4" fill="#1a1a1a"/><circle cx="91" cy="63" r="1.5" fill="#fff"/>
+<!-- 大きな笑顔 -->
+<path d="M67 76 Q80 90 93 76" stroke="#1a1a1a" fill="#fff" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="72" y1="76" x2="72" y2="80" stroke="#1a1a1a" stroke-width=".5"/>
+<line x1="80" y1="78" x2="80" y2="82" stroke="#1a1a1a" stroke-width=".5"/>
+<line x1="88" y1="76" x2="88" y2="80" stroke="#1a1a1a" stroke-width=".5"/>
+<!-- 赤いベスト -->
+<path d="M56 92 Q56 85 68 88 L68 120 L56 118 Z" fill="#C8102E"/>
+<path d="M104 92 Q104 85 92 88 L92 120 L104 118 Z" fill="#C8102E"/>
+<rect x="66" y="88" width="28" height="32" rx="2" fill="#FFD5C2"/>
+<!-- ボタン -->
+<circle cx="80" cy="96" r="1.5" fill="#D4AC0D"/>
+<circle cx="80" cy="104" r="1.5" fill="#D4AC0D"/>
+<!-- 腕（拳を上げる） -->
+<path d="M52 95 L38 75" stroke="#FFD5C2" stroke-width="8" stroke-linecap="round"/>
+<circle cx="36" cy="72" r="6" fill="#FFD5C2"/>
+<path d="M108 95 L118 80" stroke="#FFD5C2" stroke-width="8" stroke-linecap="round"/>
+<circle cx="120" cy="77" r="6" fill="#FFD5C2"/>
+<text x="80" y="152" text-anchor="middle" font-size="11" fill="#C8102E" font-weight="bold">開拓王</text></svg>`,
+
+// 将軍 - 信風（鎧・剣・額のハチマキ・闘志の目）
+`<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+<circle cx="80" cy="62" r="28" fill="#FFD5C2"/>
+<!-- ボサボサ黒髪 -->
+<path d="M50 55 Q45 30 60 22 Q70 18 80 16 Q90 18 100 22 Q115 30 110 55" fill="#1a1a1a"/>
+<path d="M50 55 Q48 40 55 32" stroke="#1a1a1a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M110 55 Q112 40 105 32" stroke="#1a1a1a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M55 28 L48 20" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+<path d="M105 28 L112 20" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+<path d="M75 18 L72 10" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+<path d="M85 18 L88 10" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+<!-- 額のハチマキ -->
+<rect x="50" y="44" width="60" height="6" rx="3" fill="#C8102E"/>
+<path d="M110 47 L122 42 L120 50 L118 44" fill="#C8102E"/>
+<!-- 闘志の目（つり目） -->
+<path d="M63 60 L72 58 L76 62 L72 63 Z" fill="#1a1a1a"/>
+<path d="M97 60 L88 58 L84 62 L88 63 Z" fill="#1a1a1a"/>
+<circle cx="71" cy="60" r="1.5" fill="#fff"/>
+<circle cx="89" cy="60" r="1.5" fill="#fff"/>
+<!-- 口（闘志） -->
+<path d="M73 74 Q80 78 87 74" stroke="#1a1a1a" fill="none" stroke-width="2" stroke-linecap="round"/>
+<!-- 鎧 -->
+<path d="M54 86 Q54 82 68 84 L80 86 L92 84 Q106 82 106 86 L108 125 L52 125 Z" fill="#5D4E37"/>
+<path d="M62 86 L62 110" stroke="#8B7355" stroke-width="1"/>
+<path d="M98 86 L98 110" stroke="#8B7355" stroke-width="1"/>
+<rect x="68" y="84" width="24" height="30" rx="2" fill="#6B5B3E"/>
+<path d="M68 88 L92 88" stroke="#8B7355" stroke-width="1"/>
+<path d="M68 96 L92 96" stroke="#8B7355" stroke-width="1"/>
+<!-- 肩当て -->
+<ellipse cx="52" cy="88" rx="10" ry="7" fill="#6B5B3E" stroke="#8B7355" stroke-width="1"/>
+<ellipse cx="108" cy="88" rx="10" ry="7" fill="#6B5B3E" stroke="#8B7355" stroke-width="1"/>
+<!-- 剣（背中から） -->
+<line x1="42" y1="30" x2="52" y2="90" stroke="#999" stroke-width="3"/>
+<rect x="38" y="26" width="8" height="6" rx="1" fill="#8B7355"/>
+<text x="80" y="152" text-anchor="middle" font-size="11" fill="#C8102E" font-weight="bold">将軍</text></svg>`,
+
+// エース依存 - 流川風（クールな表情・バスケユニフォーム・長めの前髪）
+`<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+<circle cx="80" cy="62" r="28" fill="#FFD5C2"/>
+<!-- 長めの黒髪（前髪が目にかかる） -->
+<path d="M50 55 Q48 30 65 20 Q75 16 80 15 Q85 16 95 20 Q112 30 110 55" fill="#1a1a1a"/>
+<path d="M55 50 Q52 42 58 34 Q62 28 68 26" fill="#1a1a1a"/>
+<path d="M60 48 L55 58 Q58 62 64 58" fill="#1a1a1a"/>
+<path d="M75 22 Q72 35 68 50 Q70 56 76 48 Q78 38 80 28" fill="#1a1a1a"/>
+<path d="M105 50 Q108 42 102 34" fill="#1a1a1a"/>
+<!-- クールな半目 -->
+<path d="M68 62 L77 60" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="74" cy="62" r="1.5" fill="#1a1a1a"/>
+<path d="M85 60 L94 62" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="88" cy="62" r="1.5" fill="#1a1a1a"/>
+<!-- 無表情の口 -->
+<line x1="75" y1="74" x2="85" y2="74" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"/>
+<!-- バスケユニフォーム（タンクトップ） -->
+<path d="M60 88 L60 125 L100 125 L100 88 Q90 84 80 86 Q70 84 60 88Z" fill="#C8102E"/>
+<path d="M68 88 Q80 82 92 88" fill="#C8102E"/>
+<!-- 背番号 -->
+<text x="80" y="112" text-anchor="middle" font-size="18" fill="#fff" font-weight="900" font-family="Arial">11</text>
+<!-- 肩 -->
+<path d="M56 88 L48 95" stroke="#FFD5C2" stroke-width="8" stroke-linecap="round"/>
+<path d="M104 88 L112 95" stroke="#FFD5C2" stroke-width="8" stroke-linecap="round"/>
+<!-- バスケットボール -->
+<circle cx="120" cy="105" r="12" fill="#E67E22" stroke="#D35400" stroke-width="1"/>
+<path d="M108 105 L132 105" stroke="#D35400" stroke-width=".8"/>
+<path d="M120 93 L120 117" stroke="#D35400" stroke-width=".8"/>
+<path d="M110 97 Q120 105 110 113" stroke="#D35400" stroke-width=".8" fill="none"/>
+<path d="M130 97 Q120 105 130 113" stroke="#D35400" stroke-width=".8" fill="none"/>
+<text x="80" y="152" text-anchor="middle" font-size="11" fill="#C8102E" font-weight="bold">エース依存</text></svg>`,
+
+// 突破者 - エレン風（マント・強い意志の目・自由への叫び）
+`<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+<circle cx="80" cy="62" r="28" fill="#FFD5C2"/>
+<!-- 茶色のボサボサ髪（中くらいの長さ） -->
+<path d="M48 58 Q44 30 62 18 Q72 12 80 11 Q88 12 98 18 Q116 30 112 58" fill="#5D4037"/>
+<path d="M48 58 Q46 50 50 42 L55 55" fill="#5D4037"/>
+<path d="M112 58 Q114 50 110 42 L105 55" fill="#5D4037"/>
+<path d="M60 18 L55 8" stroke="#5D4037" stroke-width="4" stroke-linecap="round"/>
+<path d="M80 14 L78 4" stroke="#5D4037" stroke-width="3" stroke-linecap="round"/>
+<path d="M100 18 L105 8" stroke="#5D4037" stroke-width="4" stroke-linecap="round"/>
+<path d="M55 22 Q58 35 56 48" fill="#5D4037"/>
+<path d="M105 22 Q102 35 104 48" fill="#5D4037"/>
+<!-- 強い意志の目（大きくキリッと） -->
+<path d="M63 56 L67 54 L76 58 L75 62 L66 62 Z" fill="#fff"/>
+<circle cx="71" cy="59" r="3" fill="#2E7D32"/><circle cx="71" cy="59" r="1.5" fill="#1a1a1a"/>
+<path d="M63 56 L76 58" stroke="#1a1a1a" stroke-width="1.5"/>
+<path d="M87 56 L93 54 L97 58 L94 62 L85 62 Z" fill="#fff"/>
+<circle cx="90" cy="59" r="3" fill="#2E7D32"/><circle cx="90" cy="59" r="1.5" fill="#1a1a1a"/>
+<path d="M85 58 L97 56" stroke="#1a1a1a" stroke-width="1.5"/>
+<!-- 叫ぶ口 -->
+<path d="M70 74 Q80 84 90 74 Q85 80 80 82 Q75 80 70 74Z" fill="#1a1a1a"/>
+<path d="M73 75 Q80 78 87 75" fill="#C8102E"/>
+<!-- ジャケット -->
+<path d="M54 86 L54 128 L106 128 L106 86 Q93 82 80 84 Q67 82 54 86Z" fill="#5D4037"/>
+<!-- 白シャツ -->
+<rect x="68" y="86" width="24" height="36" fill="#eee"/>
+<!-- マント（後ろにたなびく） -->
+<path d="M50 86 Q30 90 25 120 Q28 115 35 110 Q32 125 40 135 Q42 120 50 128" fill="#2E7D32" opacity=".8"/>
+<path d="M110 86 Q130 90 135 120 Q132 115 125 110 Q128 125 120 135 Q118 120 110 128" fill="#2E7D32" opacity=".8"/>
+<!-- ベルト -->
+<rect x="54" y="108" width="52" height="4" rx="2" fill="#1a1a1a"/>
+<rect x="76" y="107" width="8" height="6" rx="1" fill="#999"/>
+<text x="80" y="152" text-anchor="middle" font-size="11" fill="#C8102E" font-weight="bold">突破者</text></svg>`,
+
+// 守護者 - ベジータ風（逆立つ髪・戦闘服・誇り高い表情）
+`<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+<circle cx="80" cy="65" r="27" fill="#FFD5C2"/>
+<!-- 逆立つ黒髪（炎のような） -->
+<path d="M52 52 L45 8 L58 38 L50 5 L65 32 L60 2 L75 28 L72 0 L82 26 L85 0 L90 28 L95 2 L98 32 L105 5 L102 38 L112 8 L108 52" fill="#1a1a1a"/>
+<path d="M52 52 Q50 60 52 65" fill="#1a1a1a"/>
+<path d="M108 52 Q110 60 108 65" fill="#1a1a1a"/>
+<!-- M字額 -->
+<path d="M58 50 Q68 44 80 48 Q92 44 102 50" fill="#1a1a1a"/>
+<!-- 鋭い目（つり目・怒り） -->
+<path d="M64 58 L60 56" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
+<path d="M65 60 L76 58 L76 64 L65 64 Z" fill="#fff"/>
+<circle cx="72" cy="61" r="2.5" fill="#1a1a1a"/>
+<path d="M96 58 L100 56" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
+<path d="M84 58 L95 60 L95 64 L84 64 Z" fill="#fff"/>
+<circle cx="88" cy="61" r="2.5" fill="#1a1a1a"/>
+<!-- 不敵な笑み -->
+<path d="M74 74 Q80 78 86 74" stroke="#1a1a1a" fill="none" stroke-width="2" stroke-linecap="round"/>
+<line x1="86" y1="74" x2="89" y2="72" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"/>
+<!-- 戦闘服（白い鎧＋青ボディスーツ） -->
+<path d="M56 88 L56 130 L104 130 L104 88 Q92 84 80 86 Q68 84 56 88Z" fill="#1a237e"/>
+<!-- 白い胸当て -->
+<path d="M60 88 Q60 85 72 86 L80 88 L88 86 Q100 85 100 88 L100 112 Q90 115 80 114 Q70 115 60 112Z" fill="#f5f5f5" stroke="#ddd" stroke-width="1"/>
+<path d="M68 90 L68 108" stroke="#ddd" stroke-width=".5"/>
+<path d="M92 90 L92 108" stroke="#ddd" stroke-width=".5"/>
+<!-- 肩パッド -->
+<ellipse cx="54" cy="90" rx="12" ry="8" fill="#f5f5f5" stroke="#ddd" stroke-width="1"/>
+<ellipse cx="106" cy="90" rx="12" ry="8" fill="#f5f5f5" stroke="#ddd" stroke-width="1"/>
+<!-- 腕（青ボディスーツ） -->
+<path d="M42 90 L36 105" stroke="#1a237e" stroke-width="7" stroke-linecap="round"/>
+<path d="M118 90 L124 105" stroke="#1a237e" stroke-width="7" stroke-linecap="round"/>
+<!-- 白い手袋 -->
+<circle cx="34" cy="108" r="5" fill="#fff"/>
+<circle cx="126" cy="108" r="5" fill="#fff"/>
+<!-- オーラ -->
+<path d="M40 130 Q30 100 35 70" stroke="#FFD700" stroke-width="1.5" fill="none" opacity=".5" stroke-dasharray="3 3"/>
+<path d="M120 130 Q130 100 125 70" stroke="#FFD700" stroke-width="1.5" fill="none" opacity=".5" stroke-dasharray="3 3"/>
+<text x="80" y="152" text-anchor="middle" font-size="11" fill="#C8102E" font-weight="bold">守護者</text></svg>`,
+
+// 継承者 - 炭治郎風（市松模様の羽織・額の傷・耳飾り・優しい目）
+`<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+<circle cx="80" cy="62" r="28" fill="#FFD5C2"/>
+<!-- 赤みがかった黒髪 -->
+<path d="M50 55 Q47 30 63 19 Q72 14 80 13 Q88 14 97 19 Q113 30 110 55" fill="#4A0E0E"/>
+<path d="M55 50 Q52 40 56 32 L60 48" fill="#4A0E0E"/>
+<path d="M105 50 Q108 40 104 32 L100 48" fill="#4A0E0E"/>
+<path d="M65 20 Q68 30 64 44" fill="#4A0E0E"/>
+<path d="M80 16 Q78 28 76 42" fill="#4A0E0E"/>
+<path d="M95 20 Q92 30 96 44" fill="#4A0E0E"/>
+<!-- 額の傷跡（赤い痣） -->
+<path d="M62 44 Q58 38 60 32 Q64 36 66 44 Q64 40 62 44Z" fill="#C8102E" opacity=".8"/>
+<!-- 耳飾り（花札風） -->
+<rect x="46" y="62" width="5" height="10" rx="2" fill="#C8102E"/>
+<circle cx="48" cy="64" r="2" fill="#fff" opacity=".5"/>
+<rect x="109" y="62" width="5" height="10" rx="2" fill="#C8102E"/>
+<circle cx="112" cy="64" r="2" fill="#fff" opacity=".5"/>
+<!-- 優しく強い目 -->
+<ellipse cx="70" cy="60" rx="5" ry="4.5" fill="#fff"/>
+<circle cx="71" cy="60" r="3" fill="#8B0000"/><circle cx="72" cy="59" r="1" fill="#fff"/>
+<ellipse cx="90" cy="60" rx="5" ry="4.5" fill="#fff"/>
+<circle cx="89" cy="60" r="3" fill="#8B0000"/><circle cx="90" cy="59" r="1" fill="#fff"/>
+<!-- 太い眉 -->
+<path d="M63 54 L77 53" stroke="#4A0E0E" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M83 53 L97 54" stroke="#4A0E0E" stroke-width="2.5" stroke-linecap="round"/>
+<!-- 優しい微笑み -->
+<path d="M74 72 Q80 77 86 72" stroke="#1a1a1a" fill="none" stroke-width="1.5" stroke-linecap="round"/>
+<!-- 市松模様の羽織（緑×黒） -->
+<path d="M52 86 L52 132 L108 132 L108 86 Q94 82 80 84 Q66 82 52 86Z" fill="#1B5E20"/>
+<!-- 市松模様 -->
+<rect x="52" y="86" width="8" height="8" fill="#1a1a1a" opacity=".9"/>
+<rect x="68" y="86" width="8" height="8" fill="#1a1a1a" opacity=".9"/>
+<rect x="84" y="86" width="8" height="8" fill="#1a1a1a" opacity=".9"/>
+<rect x="100" y="86" width="8" height="8" fill="#1a1a1a" opacity=".9"/>
+<rect x="60" y="94" width="8" height="8" fill="#1a1a1a" opacity=".9"/>
+<rect x="76" y="94" width="8" height="8" fill="#1a1a1a" opacity=".9"/>
+<rect x="92" y="94" width="8" height="8" fill="#1a1a1a" opacity=".9"/>
+<rect x="52" y="102" width="8" height="8" fill="#1a1a1a" opacity=".9"/>
+<rect x="68" y="102" width="8" height="8" fill="#1a1a1a" opacity=".9"/>
+<rect x="84" y="102" width="8" height="8" fill="#1a1a1a" opacity=".9"/>
+<rect x="100" y="102" width="8" height="8" fill="#1a1a1a" opacity=".9"/>
+<rect x="60" y="110" width="8" height="8" fill="#1a1a1a" opacity=".9"/>
+<rect x="76" y="110" width="8" height="8" fill="#1a1a1a" opacity=".9"/>
+<rect x="92" y="110" width="8" height="8" fill="#1a1a1a" opacity=".9"/>
+<!-- 刀（背中） -->
+<line x1="44" y1="60" x2="50" y2="125" stroke="#666" stroke-width="2.5"/>
+<rect x="40" y="56" width="8" height="5" rx="2" fill="#4A148C"/>
+<text x="80" y="152" text-anchor="middle" font-size="11" fill="#C8102E" font-weight="bold">継承者</text></svg>`
+];
+
+let current=0, scores=[0,0,0,0,0,0], answers=[];
+
+function startQuiz(){
+  document.getElementById('heroScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  current=0; scores=[0,0,0,0,0,0]; answers=[];
+  showQuestion();
+}
+
+function showQuestion(){
+  const q=questions[current];
+  const pct=((current)/12*100).toFixed(0);
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progressText').textContent=`${current+1} / 12`;
+  let html=`<div class="question-card"><div class="q-number">Q${current+1}</div><div class="q-text">${q.q}</div><div class="options">`;
+  q.opts.forEach((o,i)=>{
+    html+=`<button class="opt-btn" onclick="answer(${i})"><span class="opt-label">${labels[i]}</span>${o}</button>`;
+  });
+  html+=`</div></div>`;
+  document.getElementById('questionArea').innerHTML=html;
+}
+
+function answer(idx){
+  scores[idx]++;
+  answers.push(idx);
+  current++;
+  if(current>=12){showResult();return;}
+  showQuestion();
+}
+
+function showResult(){
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+
+  let max=Math.max(...scores);
+  let winners=scores.reduce((a,v,i)=>v===max?[...a,i]:a,[]);
+
+  if(winners.length>1){
+    // tiebreak Q12,Q11,Q10
+    const tb=[11,10,9];
+    for(const qi of tb){
+      const ans=answers[qi];
+      if(winners.includes(ans)){winners=[ans];break;}
+    }
+  }
+
+  let isCombo=winners.length>1;
+  let primary=winners[0];
+  let t=types[primary];
+
+  let resultHTML=`<div class="result">
+    <div class="result-badge">YOUR TYPE</div>
+    <div class="result-char">${charSVGs[primary]}</div>`;
+
+  if(isCombo){
+    resultHTML+=`<div class="combo-badge">複合型</div>
+    <div class="result-type"><span>${types[winners[0]].name}タイプ</span> × <span>${types[winners[1]].name}タイプ</span></div>
+    <div class="result-catch">${types[winners[0]].catch}</div>`;
+  } else {
+    resultHTML+=`<div class="result-type"><span>${t.name}</span>タイプ</div>
+    <div class="result-catch">${t.catch}</div>`;
+  }
+
+  resultHTML+=`<div class="result-section"><h3>🔥 あなたの強み</h3><ul>${t.strengths.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+  <div class="result-section"><h3>⚡ 起きやすい課題</h3><ul>${t.issues.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+  <div class="result-courage"><h3>伸ばすべき勇気</h3><div class="courage-name">${t.courage}</div></div>
+  <div class="result-msg"><h3>AIKASUからの一言</h3><p>${t.msg}</p></div>`;
+
+  // Score bars
+  resultHTML+=`<div class="score-bars">`;
+  const tNames=["開拓王","将軍","エース依存","突破者","守護者","継承者"];
+  tNames.forEach((n,i)=>{
+    const pct=Math.round(scores[i]/12*100);
+    resultHTML+=`<div class="score-bar-item"><div class="score-bar-label"><span>${n}</span><span>${scores[i]}pt</span></div><div class="score-bar-track"><div class="score-bar-val" style="width:${pct}%"></div></div></div>`;
+  });
+  resultHTML+=`</div>`;
+
+  // Share
+  const shareText=encodeURIComponent(`経営者タイプ診断の結果は「${isCombo?types[winners[0]].name+'×'+types[winners[1]].name:t.name}タイプ」でした！\n\n#経営者タイプ診断 #AIKASU`);
+  resultHTML+=`<div class="share-row">
+    <button class="share-btn x" onclick="window.open('https://x.com/intent/tweet?text=${shareText}','_blank')">Xでシェア</button>
+    <button class="share-btn line" onclick="window.open('https://social-plugins.line.me/lineit/share?text=${shareText}','_blank')">LINE</button>
+    <button class="share-btn save" onclick="saveResult()">画像保存</button>
+  </div>`;
+
+  // CTA
+  resultHTML+=`<div class="cta-box">
+    <h3>さらに詳しく知りたい方へ</h3>
+    <p>この診断は12問の簡易診断です。</p>
+    <p>本診断であるALIVE診断では</p>
+    <ul><li>25タイプ診断</li><li>AETS分析</li><li>ALIVE Core分析</li><li>North Star整理</li></ul>
+    <p>を通して<br>貴社の現在地と進化ルートを可視化します。</p>
+    <a class="cta-btn" href="https://aikasu.jp" target="_blank">無料でALIVE診断を受ける</a>
+    <div class="cta-time">所要時間：約10分</div>
+  </div>`;
+
+  resultHTML+=`<button class="retry-btn" onclick="retry()">もう一度診断する</button></div>`;
+
+  document.getElementById('resultScreen').innerHTML=resultHTML;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function retry(){
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('resultScreen').innerHTML='';
+  document.getElementById('heroScreen').classList.remove('hidden');
+}
+
+function saveResult(){
+  alert('結果画面のスクリーンショットを保存してください');
+}
+</script>
+</body>
+</html>
