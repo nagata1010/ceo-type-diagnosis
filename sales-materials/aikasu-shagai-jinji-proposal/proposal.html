@@ -6,66 +6,78 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --red:#C8102E;
-  --red-deep:#a30d25;
-  --red-light:#fff0f0;
-  --red-tint:#fdeaea;
-  --dark:#1a1a1a;
-  --gray:#4A4A4A;
-  --muted:#8a8a8a;
-  --light:#f6f4f3;
-  --light2:#faf8f7;
-  --border:#e6e1df;
+  --red:#B3122E;
+  --ink:#191919;
+  --g700:#4a4a4a;
+  --g500:#767676;
+  --g300:#a8a8a8;
+  --line:#d6d3d1;
+  --line-soft:#e9e7e5;
+  --tint:#f7f6f5;
+  --paper:#ffffff;
 }
-html,body{width:1280px;background:#e8e8e8}
-body{font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP','IPAGothic',sans-serif;color:var(--dark);-webkit-font-smoothing:antialiased}
+html,body{width:1280px;background:#dedcda}
+body{font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP','IPAGothic',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"palt"}
 @page{size:1280px 720px;margin:0}
 
 .page{
   width:1280px;height:720px;position:relative;background:#fff;overflow:hidden;
-  padding:60px 88px 80px;display:flex;flex-direction:column;
+  padding:56px 84px 74px;display:flex;flex-direction:column;
   page-break-after:always;
 }
 .page:last-child{page-break-after:auto}
 
-/* ---- shared text elements ---- */
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:var(--red);letter-spacing:2px;margin-bottom:16px}
-.eyebrow .bar{width:20px;height:2px;background:var(--red);display:inline-block}
-.h1{font-size:31px;font-weight:900;line-height:1.55;color:var(--dark);margin-bottom:14px;letter-spacing:.3px}
-.h1 .accent{color:var(--red)}
-.h1.small{font-size:26px}
-.lead{font-size:14.5px;color:var(--gray);line-height:1.9;margin-bottom:22px}
-.callout{background:var(--dark);color:#fff;border-radius:10px;padding:18px 26px;font-size:15px;font-weight:700;line-height:1.7;text-align:center}
-.callout .accent{color:#ff7a86}
-.note{font-size:11px;color:var(--muted);line-height:1.7}
+/* ---- header / eyebrow ---- */
+.kicker{display:flex;align-items:baseline;gap:10px;margin-bottom:18px}
+.kicker .no{font-size:13px;font-weight:700;color:var(--red);letter-spacing:.5px;font-variant-numeric:tabular-nums}
+.kicker .label{font-size:11px;font-weight:700;color:var(--g500);letter-spacing:2.5px;text-transform:uppercase}
+.kicker .rule{flex:1;height:1px;background:var(--line);margin-left:8px}
+
+.h1{font-size:27px;font-weight:700;line-height:1.6;color:var(--ink);margin-bottom:12px;letter-spacing:.2px}
+.h1 u{text-decoration:none;border-bottom:3px solid var(--red);padding-bottom:1px}
+.h1.small{font-size:23px}
+.lead{font-size:13.5px;color:var(--g700);line-height:1.85;margin-bottom:20px}
+.note{font-size:10.5px;color:var(--g500);line-height:1.7}
+
+/* ---- key message strip (replaces filled callout) ---- */
+.keymsg{display:flex;align-items:stretch;gap:16px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 2px}
+.keymsg .bar{width:3px;flex:none;background:var(--red)}
+.keymsg p{font-size:14px;font-weight:700;color:var(--ink);line-height:1.7}
+.keymsg u{text-decoration:none;color:var(--red);border-bottom:1.5px solid var(--red)}
 
 /* ---- footer ---- */
-.pagefoot{position:absolute;left:88px;right:88px;bottom:26px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#b3adad;border-top:1px solid var(--border);padding-top:10px}
-.pagefoot .brand{font-weight:900;letter-spacing:2px;color:var(--red)}
+.pagefoot{position:absolute;left:84px;right:84px;bottom:26px;display:flex;justify-content:space-between;align-items:center;font-size:9.5px;color:var(--g500);border-top:1px solid var(--line);padding-top:10px;letter-spacing:.5px}
+.pagefoot .brand{font-weight:700;letter-spacing:2px;color:var(--g500)}
 
-/* ---- cover / closing (dark) ---- */
-.page.dark{background:var(--dark);color:#fff}
-.page.dark .pagefoot{border-top:1px solid #333;color:#777}
-.page.dark .pagefoot .brand{color:var(--red)}
+/* ---- dark pages (cover / closing) ---- */
+.page.dark{background:var(--ink);color:#fff}
+.page.dark .pagefoot{border-top:1px solid #3a3a3a;color:#8a8a8a}
+.page.dark .pagefoot .brand{color:#8a8a8a}
 
-/* ---- generic grid helpers ---- */
-.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:36px;flex:1;align-items:start}
-.card{background:var(--light2);border:1px solid var(--border);border-radius:12px;padding:20px 22px}
-.card h3{font-size:14.5px;font-weight:700;color:var(--red);margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.card ul{list-style:none}
-.card li{font-size:12.8px;color:var(--gray);padding:4px 0 4px 15px;position:relative;line-height:1.6}
-.card li::before{content:'';position:absolute;left:0;top:11px;width:5px;height:5px;border-radius:50%;background:var(--red)}
-.num-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:900;flex:none}
+/* ---- layout helpers ---- */
+.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;align-items:start}
 
-/* ---- badge tag ---- */
-.tag{display:inline-block;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:3px 12px;border-radius:20px;letter-spacing:1px}
+/* ---- panel (replaces rounded shadow card) ---- */
+.panel{background:#fff;border:1px solid var(--line);padding:18px 20px}
+.panel.top{border-top:2px solid var(--red)}
+.panel h3{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;gap:8px}
+.panel ul{list-style:none}
+.panel li{font-size:12.3px;color:var(--g700);padding:3.5px 0 3.5px 13px;position:relative;line-height:1.6}
+.panel li::before{content:'';position:absolute;left:0;top:9px;width:5px;height:1px;background:var(--g300)}
 
-table.cmp{width:100%;border-collapse:collapse;font-size:12.5px}
-table.cmp th{background:var(--dark);color:#fff;text-align:left;padding:10px 14px;font-size:12px;font-weight:700}
-table.cmp td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--gray);vertical-align:top}
+.idx{color:var(--red);font-weight:700;font-size:12px;font-variant-numeric:tabular-nums;flex:none}
+.node-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1px solid var(--red);border-radius:50%;color:var(--red);font-size:11px;font-weight:700;background:#fff}
+
+.tag{display:inline-block;border:1px solid var(--ink);color:var(--ink);font-size:9.5px;font-weight:700;padding:2.5px 9px;letter-spacing:1px}
+.tag.solid{background:var(--ink);border-color:var(--ink);color:#fff}
+.tag.red{border-color:var(--red);color:var(--red)}
+
+table.cmp{width:100%;border-collapse:collapse;font-size:12px}
+table.cmp th{background:var(--ink);color:#fff;text-align:left;padding:9px 14px;font-size:11px;font-weight:700;letter-spacing:.5px}
+table.cmp td{padding:9px 14px;border-bottom:1px solid var(--line-soft);color:var(--g700);vertical-align:top}
 table.cmp tr:last-child td{border-bottom:none}
-table.cmp td.strong{color:var(--dark);font-weight:700}
-table.cmp tr.hl td{background:var(--red-tint)}
+table.cmp td.strong{color:var(--ink);font-weight:700}
+table.cmp tr.hl td{background:var(--tint);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
 table.cmp tr.hl td.strong{color:var(--red)}
 
 </style>
@@ -73,59 +85,61 @@ table.cmp tr.hl td.strong{color:var(--red)}
 <body>
 
 <!-- ============ PAGE 0: COVER ============ -->
-<section class="page dark" style="justify-content:center;align-items:center;text-align:center;padding-top:0">
-  <div style="position:absolute;top:56px;left:88px;font-size:13px;font-weight:900;letter-spacing:4px;color:#ff7a86">AIKASU</div>
-  <div style="position:absolute;top:56px;right:88px;font-size:11px;letter-spacing:2px;color:#888">社外人事サービス ご提案資料</div>
+<section class="page dark" style="justify-content:center;align-items:flex-start;padding-top:0">
+  <div style="position:absolute;top:52px;left:84px;font-size:12px;font-weight:700;letter-spacing:4px;color:#fff">AIKASU</div>
+  <div style="position:absolute;top:52px;right:84px;font-size:10.5px;letter-spacing:1.5px;color:#8a8a8a">社外人事サービス ご提案資料</div>
+  <div style="position:absolute;top:80px;left:84px;right:84px;height:1px;background:#3a3a3a"></div>
 
-  <div style="max-width:920px">
-    <div style="font-size:12px;letter-spacing:3px;color:#ff7a86;font-weight:700;margin-bottom:28px">RECRUITMENT PARTNER SERVICE</div>
-    <h1 style="font-size:40px;font-weight:900;line-height:1.65;margin-bottom:22px">
-      採用を代行するだけでは、<br>採用できる会社には<span style="color:var(--red)">ならない。</span>
+  <div style="max-width:980px;margin-top:64px">
+    <div style="font-size:11px;letter-spacing:3px;color:#8a8a8a;font-weight:700;margin-bottom:26px">RECRUITMENT PARTNER SERVICE</div>
+    <h1 style="font-size:36px;font-weight:700;line-height:1.7;margin-bottom:24px;letter-spacing:.5px">
+      採用を代行するだけでは、<br>採用できる会社には<span style="color:var(--red);font-weight:700">ならない。</span>
     </h1>
-    <p style="font-size:15px;color:#cfcfcf;line-height:2;margin-bottom:6px">
+    <p style="font-size:14px;color:#cfcfcf;line-height:2;margin-bottom:6px">
       戦略設計から実務、改善、仕組み化まで。<br>企業の中に採用力を残す、AIKASUの社外人事サービス。
     </p>
-    <p style="font-size:12.5px;color:#8f8f8f;line-height:1.9;margin-top:20px;margin-bottom:48px">
+    <p style="font-size:12px;color:#8a8a8a;line-height:1.9;margin-top:18px;margin-bottom:56px">
       必要な業務を外から補いながら、採用活動を継続的に動かせる体制をつくります。
     </p>
 
-    <!-- 4 circle diagram: 戦略-実行-改善-内製化 -->
-    <div style="display:flex;align-items:center;justify-content:center;gap:0">
-      <!-- node -->
-      <div style="display:flex;flex-direction:column;align-items:center;width:130px">
-        <div style="width:78px;height:78px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#fff;box-shadow:0 0 0 6px rgba(200,16,46,.18)">戦略</div>
-        <div style="font-size:10.5px;color:#aaa;margin-top:10px">課題を整理する</div>
+    <!-- process bar: 戦略-実行-改善-内製化 -->
+    <div style="display:flex;border-top:1px solid #3a3a3a">
+      <div style="flex:1;padding:20px 22px 0;border-right:1px solid #3a3a3a">
+        <div style="font-size:10px;color:var(--red);font-weight:700;margin-bottom:8px">01</div>
+        <div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:4px">戦略</div>
+        <div style="font-size:10.5px;color:#8a8a8a">課題を整理する</div>
       </div>
-      <div style="width:44px;height:2px;background:linear-gradient(90deg,#ff7a86,#ff7a86);margin-bottom:26px"></div>
-      <div style="display:flex;flex-direction:column;align-items:center;width:130px">
-        <div style="width:78px;height:78px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#fff;box-shadow:0 0 0 6px rgba(200,16,46,.18)">実行</div>
-        <div style="font-size:10.5px;color:#aaa;margin-top:10px">施策を動かす</div>
+      <div style="flex:1;padding:20px 22px 0;border-right:1px solid #3a3a3a">
+        <div style="font-size:10px;color:var(--red);font-weight:700;margin-bottom:8px">02</div>
+        <div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:4px">実行</div>
+        <div style="font-size:10.5px;color:#8a8a8a">施策を動かす</div>
       </div>
-      <div style="width:44px;height:2px;background:#ff7a86;margin-bottom:26px"></div>
-      <div style="display:flex;flex-direction:column;align-items:center;width:130px">
-        <div style="width:78px;height:78px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#fff;box-shadow:0 0 0 6px rgba(200,16,46,.18)">改善</div>
-        <div style="font-size:10.5px;color:#aaa;margin-top:10px">数値で修正する</div>
+      <div style="flex:1;padding:20px 22px 0;border-right:1px solid #3a3a3a">
+        <div style="font-size:10px;color:var(--red);font-weight:700;margin-bottom:8px">03</div>
+        <div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:4px">改善</div>
+        <div style="font-size:10.5px;color:#8a8a8a">数値で修正する</div>
       </div>
-      <div style="width:44px;height:2px;background:#ff7a86;margin-bottom:26px"></div>
-      <div style="display:flex;flex-direction:column;align-items:center;width:130px">
-        <div style="width:78px;height:78px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:var(--red);box-shadow:0 0 0 6px rgba(255,255,255,.12)">内製化</div>
-        <div style="font-size:10.5px;color:#aaa;margin-top:10px">仕組みを残す</div>
+      <div style="flex:1;padding:20px 22px 0">
+        <div style="font-size:10px;color:var(--red);font-weight:700;margin-bottom:8px">04</div>
+        <div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:4px">内製化</div>
+        <div style="font-size:10.5px;color:#8a8a8a">仕組みを残す</div>
       </div>
     </div>
   </div>
-  <div style="position:absolute;bottom:40px;font-size:10.5px;color:#777;letter-spacing:1px">CONFIDENTIAL / AIKASU Inc.</div>
+  <div style="position:absolute;bottom:36px;left:84px;font-size:10px;color:#6e6e6e;letter-spacing:1px">CONFIDENTIAL</div>
+  <div style="position:absolute;bottom:36px;right:84px;font-size:10px;color:#6e6e6e;letter-spacing:1px">AIKASU Inc.</div>
 </section>
 
 <!-- ============ PAGE 1: 採用市場の変化 ============ -->
 <section class="page">
-  <div class="eyebrow"><span class="bar"></span>01 &nbsp;採用市場の変化</div>
-  <h1 class="h1">求人を出せば応募が集まる時代から、<br><span class="accent">選ばれる理由をつくり、届け続ける</span>時代へ。</h1>
+  <div class="kicker"><span class="no">01</span><span class="label">採用市場の変化</span><span class="rule"></span></div>
+  <h1 class="h1">求人を出せば応募が集まる時代から、<br><u>選ばれる理由をつくり、届け続ける</u>時代へ。</h1>
   <p class="lead">採用市場の変化によって、企業側に求められる業務は増えています。</p>
 
-  <div class="cols-2" style="gap:30px">
-    <div class="card">
+  <div class="cols-2" style="gap:28px">
+    <div class="panel top">
       <h3>変化している6つのこと</h3>
-      <ul style="columns:1">
+      <ul>
         <li>求職者との接点が、求人広告・紹介会社・スカウト・SNS・採用サイトなどに分散</li>
         <li>採用競争の激化によって、広告費・紹介料・採用単価が上昇</li>
         <li>求職者が応募前に確認する情報量が増加</li>
@@ -136,18 +150,18 @@ table.cmp tr.hl td.strong{color:var(--red)}
     </div>
 
     <div>
-      <div style="font-size:12px;font-weight:700;color:var(--gray);margin-bottom:10px">採用担当者の業務範囲の広がり</div>
-      <div style="display:flex;gap:14px;align-items:stretch">
-        <div style="flex:1;background:var(--light);border-radius:10px;padding:14px 16px">
-          <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:8px">以前の採用</div>
-          <ul style="list-style:none;font-size:12px;color:var(--gray);line-height:2.1">
+      <div style="font-size:11px;font-weight:700;color:var(--g700);margin-bottom:10px;letter-spacing:.5px">EXHIBIT — 採用担当者の業務範囲の広がり</div>
+      <div style="display:flex;align-items:stretch;border:1px solid var(--line)">
+        <div style="flex:1;padding:14px 16px;border-right:1px solid var(--line)">
+          <div style="font-size:10.5px;font-weight:700;color:var(--g500);margin-bottom:8px">以前の採用</div>
+          <ul style="list-style:none;font-size:11.5px;color:var(--g700);line-height:2.1">
             <li>・求人掲載</li><li>・応募対応</li><li>・面接</li><li>・採用</li>
           </ul>
         </div>
-        <div style="display:flex;align-items:center;color:var(--red);font-size:20px;font-weight:900">→</div>
-        <div style="flex:1.4;background:var(--red-tint);border-radius:10px;padding:14px 16px">
-          <div style="font-size:11px;font-weight:700;color:var(--red);margin-bottom:8px">現在の採用</div>
-          <ul style="list-style:none;font-size:11.5px;color:var(--gray);line-height:1.85;columns:2;column-gap:10px">
+        <div style="display:flex;align-items:center;justify-content:center;width:34px;color:var(--red);font-size:14px;font-weight:700;border-right:1px solid var(--line)">→</div>
+        <div style="flex:1.4;padding:14px 16px">
+          <div style="font-size:10.5px;font-weight:700;color:var(--red);margin-bottom:8px">現在の採用</div>
+          <ul style="list-style:none;font-size:11px;color:var(--g700);line-height:1.85;columns:2;column-gap:10px">
             <li>・採用計画</li><li>・求人要件設計</li><li>・媒体選定</li><li>・求人制作</li>
             <li>・スカウト</li><li>・応募対応</li><li>・日程調整</li><li>・面接官連携</li>
             <li>・説明会</li><li>・採用広報</li><li>・内定フォロー</li><li>・数値分析/改善</li>
@@ -158,79 +172,81 @@ table.cmp tr.hl td.strong{color:var(--red)}
     </div>
   </div>
 
-  <div class="callout" style="margin-top:6px">採用担当者の仕事は、年々増えている。<br><span class="accent">一方で、採用担当者の人数や使える時間が増えているとは限りません。</span></div>
+  <div class="keymsg" style="margin-top:8px"><div class="bar"></div><p>採用担当者の仕事は、年々増えている。<u>一方で、採用担当者の人数や使える時間が増えているとは限りません。</u></p></div>
 
-  <div class="pagefoot"><span>AIKASU 社外人事サービス</span><span>02</span></div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス</span><span>02</span></div>
 </section>
 
 <!-- ============ PAGE 2: 採用がうまくいかない本当の理由 ============ -->
 <section class="page">
-  <div class="eyebrow"><span class="bar"></span>02 &nbsp;採用が進まない構造</div>
-  <h1 class="h1">応募が少ないことだけが、<span class="accent">採用課題ではありません。</span></h1>
+  <div class="kicker"><span class="no">02</span><span class="label">採用が進まない構造</span><span class="rule"></span></div>
+  <h1 class="h1">応募が少ないことだけが、<u>採用課題ではありません。</u></h1>
   <p class="lead">多くの企業では、採用担当者が日々の実務に追われ、採用活動を改善するための時間を確保できていません。</p>
 
-  <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:60px">
-    <div style="position:relative;width:520px;height:520px;flex:none">
-      <svg width="520" height="520" viewBox="0 0 520 520" style="position:absolute;top:0;left:0">
-        <circle cx="260" cy="260" r="220" fill="none" stroke="#f0c9ce" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
-        <path d="M 260 40 A 220 220 0 0 1 392 82.8" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-        <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--red)"/></marker></defs>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:56px">
+    <div style="position:relative;width:500px;height:500px;flex:none">
+      <svg width="500" height="500" viewBox="0 0 500 500" style="position:absolute;top:0;left:0">
+        <circle cx="250" cy="250" r="210" fill="none" stroke="var(--line)" stroke-width="1"/>
+        <path d="M 250 40 A 210 210 0 0 1 376 79" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+        <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="var(--red)"/></marker></defs>
       </svg>
-      <!-- nodes computed on circle cx=260,cy=260,r=220 for 7 points -->
-      <div style="position:absolute;left:220px;top:20px;width:150px;text-align:center;transform:translateX(-5px)">
-        <div class="num-badge" style="width:30px;height:30px;font-size:13px;margin:0 auto 6px">1</div>
-        <div style="font-size:11px;font-weight:700;color:var(--dark)">応募者対応や<br>面接調整に追われる</div>
+      <!-- nodes on circle cx=250,cy=250,r=210 for 7 points -->
+      <div style="position:absolute;left:213px;top:24px;width:150px;text-align:center;transform:translateX(-5px)">
+        <div class="node-num">1</div>
+        <div style="font-size:10.5px;font-weight:700;color:var(--ink);margin-top:6px">応募者対応や<br>面接調整に追われる</div>
       </div>
-      <div style="position:absolute;left:392px;top:100px;width:150px;text-align:center">
-        <div class="num-badge" style="width:30px;height:30px;font-size:13px;margin:0 auto 6px">2</div>
-        <div style="font-size:11px;font-weight:700;color:var(--dark)">スカウトや求人情報の<br>更新が止まる</div>
+      <div style="position:absolute;left:376px;top:98px;width:150px;text-align:center">
+        <div class="node-num">2</div>
+        <div style="font-size:10.5px;font-weight:700;color:var(--ink);margin-top:6px">スカウトや求人情報の<br>更新が止まる</div>
       </div>
-      <div style="position:absolute;left:432px;top:286px;width:150px;text-align:center;transform:translateX(-75px)">
-        <div class="num-badge" style="width:30px;height:30px;font-size:13px;margin:0 auto 6px">3</div>
-        <div style="font-size:11px;font-weight:700;color:var(--dark)">採用数値を確認する<br>時間がなくなる</div>
+      <div style="position:absolute;left:415px;top:275px;width:150px;text-align:center;transform:translateX(-75px)">
+        <div class="node-num">3</div>
+        <div style="font-size:10.5px;font-weight:700;color:var(--ink);margin-top:6px">採用数値を確認する<br>時間がなくなる</div>
       </div>
-      <div style="position:absolute;left:315px;top:435px;width:150px;text-align:center;transform:translateX(-75px)">
-        <div class="num-badge" style="width:30px;height:30px;font-size:13px;margin:0 auto 6px">4</div>
-        <div style="font-size:11px;font-weight:700;color:var(--dark)">どこに問題があるのか<br>分からなくなる</div>
+      <div style="position:absolute;left:303px;top:418px;width:150px;text-align:center;transform:translateX(-75px)">
+        <div class="node-num">4</div>
+        <div style="font-size:10.5px;font-weight:700;color:var(--ink);margin-top:6px">どこに問題があるのか<br>分からなくなる</div>
       </div>
-      <div style="position:absolute;left:125px;top:435px;width:150px;text-align:center;transform:translateX(-75px)">
-        <div class="num-badge" style="width:30px;height:30px;font-size:13px;margin:0 auto 6px">5</div>
-        <div style="font-size:11px;font-weight:700;color:var(--dark)">応募数や選考歩留まり<br>が悪化する</div>
+      <div style="position:absolute;left:120px;top:418px;width:150px;text-align:center;transform:translateX(-75px)">
+        <div class="node-num">5</div>
+        <div style="font-size:10.5px;font-weight:700;color:var(--ink);margin-top:6px">応募数や選考歩留まり<br>が悪化する</div>
       </div>
-      <div style="position:absolute;left:8px;top:286px;width:150px;text-align:center;transform:translateX(-2px)">
-        <div class="num-badge" style="width:30px;height:30px;font-size:13px;margin:0 auto 6px">6</div>
-        <div style="font-size:11px;font-weight:700;color:var(--dark)">求人広告や紹介会社<br>を追加する</div>
+      <div style="position:absolute;left:8px;top:275px;width:150px;text-align:center;transform:translateX(-2px)">
+        <div class="node-num">6</div>
+        <div style="font-size:10.5px;font-weight:700;color:var(--ink);margin-top:6px">求人広告や紹介会社<br>を追加する</div>
       </div>
-      <div style="position:absolute;left:48px;top:100px;width:150px;text-align:center">
-        <div class="num-badge" style="width:30px;height:30px;font-size:13px;margin:0 auto 6px">7</div>
-        <div style="font-size:11px;font-weight:700;color:var(--dark)">管理業務が増え、<br>さらに忙しくなる</div>
+      <div style="position:absolute;left:46px;top:98px;width:150px;text-align:center">
+        <div class="node-num">7</div>
+        <div style="font-size:10.5px;font-weight:700;color:var(--ink);margin-top:6px">管理業務が増え、<br>さらに忙しくなる</div>
       </div>
-      <div style="position:absolute;left:210px;top:225px;width:100px;text-align:center;font-size:12px;font-weight:900;color:var(--red);line-height:1.5">採用<br>停滞ループ</div>
+      <div style="position:absolute;left:175px;top:222px;width:150px;text-align:center;font-size:11px;font-weight:700;color:var(--g500);line-height:1.6;letter-spacing:1px">採用停滞<br>ループ</div>
     </div>
 
-    <div style="width:340px">
-      <div class="callout" style="text-align:left;background:var(--dark)">
-        採用担当者の努力不足ではなく、<br><span class="accent">採用を動かすための機能不足</span>が問題です。
+    <div style="width:320px">
+      <div class="keymsg" style="flex-direction:column;gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:18px 0">
+        <p style="text-align:left">採用担当者の努力不足ではなく、<u>採用を動かすための機能不足</u>が問題です。</p>
       </div>
     </div>
   </div>
 
-  <div class="pagefoot"><span>AIKASU 社外人事サービス</span><span>03</span></div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス</span><span>03</span></div>
 </section>
 
 <!-- ============ PAGE 3: 4つの機能 ============ -->
 <section class="page">
-  <div class="eyebrow"><span class="bar"></span>03 &nbsp;採用課題の構造化</div>
-  <h1 class="h1 small">採用がうまくいかない原因を、<span class="accent">「応募が来ない」の一言で終わらせない。</span></h1>
+  <div class="kicker"><span class="no">03</span><span class="label">採用課題の構造化</span><span class="rule"></span></div>
+  <h1 class="h1 small">採用がうまくいかない原因を、<u>「応募が来ない」の一言で終わらせない。</u></h1>
   <p class="lead">AIKASUでは、採用活動を4つの機能に分けて整理します。</p>
 
   <div style="flex:1;position:relative;display:flex;align-items:center;justify-content:center">
-    <div style="position:relative;width:1000px;height:470px">
-      <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:140px;height:140px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;box-shadow:0 10px 26px rgba(200,16,46,.32);z-index:3;text-align:center;line-height:1.4">採用<br>成果</div>
+    <div style="position:relative;width:940px;height:440px;border:1px solid var(--ink)">
+      <div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--ink)"></div>
+      <div style="position:absolute;top:50%;left:0;right:0;height:1px;background:var(--ink)"></div>
+      <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ink);color:#fff;padding:8px 18px;font-size:12px;font-weight:700;letter-spacing:1px;z-index:3">採用成果</div>
 
-      <div style="position:absolute;left:0;top:0;width:460px" class="card">
-        <h3><span class="num-badge">1</span>戦略・設計</h3>
-        <ul>
+      <div style="position:absolute;left:0;top:0;width:470px;height:220px;padding:20px 26px">
+        <h3 style="font-size:13px;font-weight:700;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line-soft)"><span class="idx">01</span>&nbsp; 戦略・設計</h3>
+        <ul class="plain">
           <li>必要な採用人数が明確か</li>
           <li>採用したい人物像が整理されているか</li>
           <li>適切な採用手法を選べているか</li>
@@ -238,9 +254,9 @@ table.cmp tr.hl td.strong{color:var(--red)}
         </ul>
       </div>
 
-      <div style="position:absolute;right:0;top:0;width:460px" class="card">
-        <h3><span class="num-badge">2</span>母集団形成</h3>
-        <ul>
+      <div style="position:absolute;right:0;top:0;width:470px;height:220px;padding:20px 26px">
+        <h3 style="font-size:13px;font-weight:700;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line-soft)"><span class="idx">02</span>&nbsp; 母集団形成</h3>
+        <ul class="plain">
           <li>求人がターゲットに届いているか</li>
           <li>スカウトを継続的に送れているか</li>
           <li>説明会やイベントから選考へ接続できているか</li>
@@ -248,9 +264,9 @@ table.cmp tr.hl td.strong{color:var(--red)}
         </ul>
       </div>
 
-      <div style="position:absolute;left:0;bottom:0;width:460px" class="card">
-        <h3><span class="num-badge">3</span>求職者コミュニケーション</h3>
-        <ul>
+      <div style="position:absolute;left:0;bottom:0;width:470px;height:220px;padding:20px 26px">
+        <h3 style="font-size:13px;font-weight:700;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line-soft)"><span class="idx">03</span>&nbsp; 求職者コミュニケーション</h3>
+        <ul class="plain">
           <li>求職者が知りたい情報を伝えられているか</li>
           <li>求人票や説明会の内容が分かりやすいか</li>
           <li>返信や日程調整が遅れていないか</li>
@@ -258,9 +274,9 @@ table.cmp tr.hl td.strong{color:var(--red)}
         </ul>
       </div>
 
-      <div style="position:absolute;right:0;bottom:0;width:460px" class="card">
-        <h3><span class="num-badge">4</span>改善・運用体制</h3>
-        <ul>
+      <div style="position:absolute;right:0;bottom:0;width:470px;height:220px;padding:20px 26px">
+        <h3 style="font-size:13px;font-weight:700;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line-soft)"><span class="idx">04</span>&nbsp; 改善・運用体制</h3>
+        <ul class="plain">
           <li>応募率や面接設定率を確認できているか</li>
           <li>数値をもとに改善施策を実行できているか</li>
           <li>業務が特定の担当者に属人化していないか</li>
@@ -270,18 +286,18 @@ table.cmp tr.hl td.strong{color:var(--red)}
     </div>
   </div>
 
-  <div class="callout">採用課題は、媒体を増やす前に<span class="accent">どの機能が不足しているか</span>を確認する必要があります。</div>
-  <div class="pagefoot"><span>AIKASU 社外人事サービス</span><span>04</span></div>
+  <div class="keymsg"><div class="bar"></div><p>採用課題は、媒体を増やす前に<u>どの機能が不足しているか</u>を確認する必要があります。</p></div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス</span><span>04</span></div>
 </section>
 
 <!-- ============ PAGE 4: AIKASUの社外人事とは ============ -->
 <section class="page">
-  <div class="eyebrow"><span class="bar"></span>04 &nbsp;サービス概要</div>
-  <h1 class="h1">社内に不足している採用機能を、<br><span class="accent">外部の専門チームで補う</span>サービスです。</h1>
+  <div class="kicker"><span class="no">04</span><span class="label">サービス概要</span><span class="rule"></span></div>
+  <h1 class="h1">社内に不足している採用機能を、<br><u>外部の専門チームで補う</u>サービスです。</h1>
   <p class="lead">社外人事は、採用業務をすべて外注するサービスではありません。企業ごとに支援の範囲を整理し、必要な部分だけを支援します。</p>
 
   <div class="cols-2">
-    <div class="card">
+    <div class="panel top">
       <h3>企業ごとに整理する4つの業務</h3>
       <ul>
         <li>社内で継続すべき業務</li>
@@ -290,9 +306,9 @@ table.cmp tr.hl td.strong{color:var(--red)}
         <li>将来的に内製化する業務</li>
       </ul>
     </div>
-    <div class="card">
+    <div class="panel top">
       <h3>人材紹介との違い</h3>
-      <p style="font-size:12px;color:var(--gray);margin-bottom:8px">人材紹介は、候補者の紹介が中心です。社外人事は、企業側の採用活動そのものを改善します。</p>
+      <p style="font-size:11.5px;color:var(--g700);margin-bottom:8px">人材紹介は、候補者の紹介が中心です。社外人事は、企業側の採用活動そのものを改善します。</p>
       <ul style="columns:2;column-gap:14px">
         <li>採用計画</li><li>求人設計</li><li>母集団形成</li><li>応募者対応</li>
         <li>選考改善</li><li>採用広報</li><li>業務の仕組み化</li>
@@ -300,54 +316,54 @@ table.cmp tr.hl td.strong{color:var(--red)}
     </div>
   </div>
 
-  <div style="margin-top:22px;background:var(--light);border-radius:12px;padding:20px 26px;display:flex;align-items:center;gap:22px">
+  <div style="margin-top:20px;border:1px solid var(--line);padding:18px 24px;display:flex;align-items:center;gap:22px">
     <div style="display:flex;align-items:center;gap:10px;flex:none">
-      <div style="width:60px;height:60px;border-radius:12px;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;text-align:center">社内<br>人事</div>
-      <div style="font-size:18px;color:var(--muted)">+</div>
-      <div style="width:60px;height:60px;border-radius:12px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;text-align:center">AIKASU</div>
+      <div style="width:56px;height:56px;border:1px solid var(--ink);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;text-align:center">社内<br>人事</div>
+      <div style="font-size:16px;color:var(--g500)">+</div>
+      <div style="width:56px;height:56px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;text-align:center">AIKASU</div>
     </div>
-    <div style="font-size:18px;color:var(--border)">|</div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--gray);font-weight:700">
-      <span style="background:#fff;border:1px solid var(--border);border-radius:20px;padding:6px 14px">経営者</span>
-      <span style="background:#fff;border:1px solid var(--border);border-radius:20px;padding:6px 14px">現場</span>
-      <span style="background:#fff;border:1px solid var(--border);border-radius:20px;padding:6px 14px">候補者</span>
-      <span style="background:#fff;border:1px solid var(--border);border-radius:20px;padding:6px 14px">求人媒体</span>
-      <span style="background:#fff;border:1px solid var(--border);border-radius:20px;padding:6px 14px">紹介会社</span>
+    <div style="width:1px;align-self:stretch;background:var(--line)"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--g700);font-weight:700">
+      <span style="border:1px solid var(--line);padding:6px 14px">経営者</span>
+      <span style="border:1px solid var(--line);padding:6px 14px">現場</span>
+      <span style="border:1px solid var(--line);padding:6px 14px">候補者</span>
+      <span style="border:1px solid var(--line);padding:6px 14px">求人媒体</span>
+      <span style="border:1px solid var(--line);padding:6px 14px">紹介会社</span>
     </div>
   </div>
 
-  <div class="callout" style="margin-top:22px">採用担当者を置き換えるのではなく、<span class="accent">採用担当者が成果を出せる体制</span>をつくります。</div>
-  <div class="pagefoot"><span>AIKASU 社外人事サービス</span><span>05</span></div>
+  <div class="keymsg" style="margin-top:20px"><div class="bar"></div><p>採用担当者を置き換えるのではなく、<u>採用担当者が成果を出せる体制</u>をつくります。</p></div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス</span><span>05</span></div>
 </section>
 
 <!-- ============ PAGE 5: 3つの役割 ============ -->
 <section class="page">
-  <div class="eyebrow"><span class="bar"></span>05 &nbsp;サービスの型</div>
-  <h1 class="h1">AIKASUは、<span class="accent">3つの役割</span>を担います。</h1>
+  <div class="kicker"><span class="no">05</span><span class="label">サービスの型</span><span class="rule"></span></div>
+  <h1 class="h1">AIKASUは、<u>3つの役割</u>を担います。</h1>
   <p class="lead">コンサルティングだけでも、作業代行だけでもない。戦略と実行を往復しながら、採用成果につなげます。</p>
 
-  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:34px">
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;align-content:start">
-      <div class="card">
-        <h3><span class="num-badge">1</span>整理する</h3>
-        <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px">採用課題を明確にし、何から着手するべきかを整理します。</p>
-        <ul>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:32px">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--line);align-content:start">
+      <div style="padding:20px 22px;border-right:1px solid var(--line)">
+        <h3 style="font-size:13px;font-weight:700;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line-soft)"><span class="idx">01</span>&nbsp; 整理する</h3>
+        <p style="font-size:11px;color:var(--g500);margin-bottom:8px">採用課題を明確にし、何から着手するべきかを整理します。</p>
+        <ul class="plain">
           <li>採用目標の整理</li><li>人材要件の設計</li><li>採用チャネルの整理</li>
           <li>選考フローの見直し</li><li>KPIと優先順位の設定</li>
         </ul>
       </div>
-      <div class="card">
-        <h3><span class="num-badge">2</span>動かす</h3>
-        <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px">決めた施策を、計画で終わらせず実行します。</p>
-        <ul>
+      <div style="padding:20px 22px;border-right:1px solid var(--line)">
+        <h3 style="font-size:13px;font-weight:700;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line-soft)"><span class="idx">02</span>&nbsp; 動かす</h3>
+        <p style="font-size:11px;color:var(--g500);margin-bottom:8px">決めた施策を、計画で終わらせず実行します。</p>
+        <ul class="plain">
           <li>求人票・募集記事の制作</li><li>スカウト送信</li><li>媒体運用</li>
           <li>応募者対応・面接調整</li><li>説明会・イベント運営</li><li>現場・紹介会社との連携</li>
         </ul>
       </div>
-      <div class="card">
-        <h3><span class="num-badge">3</span>改善する</h3>
-        <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px">採用数値と候補者の反応を確認し、施策を修正します。</p>
-        <ul>
+      <div style="padding:20px 22px">
+        <h3 style="font-size:13px;font-weight:700;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line-soft)"><span class="idx">03</span>&nbsp; 改善する</h3>
+        <p style="font-size:11px;color:var(--g500);margin-bottom:8px">採用数値と候補者の反応を確認し、施策を修正します。</p>
+        <ul class="plain">
           <li>応募数・応募率の分析</li><li>面接設定率の改善</li><li>選考辞退理由の把握</li>
           <li>求人・スカウト文面の改善</li><li>業務フローとマニュアルの整備</li>
         </ul>
@@ -355,118 +371,118 @@ table.cmp tr.hl td.strong{color:var(--red)}
     </div>
 
     <div>
-      <div style="display:flex;align-items:center;justify-content:center;gap:0">
-        <div class="tag" style="background:var(--dark)">整理する</div>
-        <div style="width:34px;height:2px;background:var(--red)"></div>
+      <div style="display:flex;align-items:center;justify-content:center">
+        <div class="tag solid">整理する</div>
+        <div style="width:30px;height:1px;background:var(--line)"></div>
         <div class="tag">動かす</div>
-        <div style="width:34px;height:2px;background:var(--red)"></div>
-        <div class="tag" style="background:var(--dark)">数値を確認する</div>
-        <div style="width:34px;height:2px;background:var(--red)"></div>
+        <div style="width:30px;height:1px;background:var(--line)"></div>
+        <div class="tag solid">数値を確認する</div>
+        <div style="width:30px;height:1px;background:var(--line)"></div>
         <div class="tag">改善する</div>
-        <div style="width:34px;height:2px;background:var(--red)"></div>
-        <div class="tag" style="background:var(--dark)">再び動かす</div>
+        <div style="width:30px;height:1px;background:var(--line)"></div>
+        <div class="tag solid">再び動かす</div>
       </div>
-      <p style="text-align:center;font-size:12px;color:var(--gray);font-weight:700;margin-top:14px">戦略と実行を往復しながら、採用成果につなげる循環をつくります。</p>
+      <p style="text-align:center;font-size:11.5px;color:var(--g700);font-weight:700;margin-top:14px">戦略と実行を往復しながら、採用成果につなげる循環をつくります。</p>
     </div>
   </div>
 
-  <div class="pagefoot"><span>AIKASU 社外人事サービス</span><span>06</span></div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス</span><span>06</span></div>
 </section>
 
 <!-- ============ PAGE 6: AIKASUだからできること ============ -->
 <section class="page">
-  <div class="eyebrow"><span class="bar"></span>06 &nbsp;AIKASUの強み</div>
-  <h1 class="h1 small">採用業務を巻き取るだけではなく、<span class="accent">採用活動全体からボトルネックを特定します。</span></h1>
+  <div class="kicker"><span class="no">06</span><span class="label">AIKASUの強み</span><span class="rule"></span></div>
+  <h1 class="h1 small">採用業務を巻き取るだけではなく、<u>採用活動全体からボトルネックを特定します。</u></h1>
   <p class="lead" style="margin-bottom:12px">一般的な業務代行は依頼された作業を正確に行うことが中心です。AIKASUは実務を行いながら、プロセス全体を改善します。</p>
 
-  <div style="background:var(--light);border-radius:10px;padding:14px 20px;margin-bottom:18px;font-size:11.5px;color:var(--gray);display:flex;gap:22px;flex-wrap:wrap">
+  <div style="border:1px solid var(--line);padding:12px 20px;margin-bottom:18px;font-size:11px;color:var(--g700);display:flex;gap:20px;flex-wrap:wrap">
     <span>なぜ応募が集まらないのか</span><span>なぜ説明会から選考につながらないのか</span><span>なぜ面接設定率が低いのか</span><span>なぜ選考辞退が発生するのか</span><span>なぜ内定承諾につながらないのか</span>
   </div>
 
   <div style="flex:1;display:flex;align-items:center">
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;width:100%">
-      <div class="card" style="padding:24px 22px"><h3><span class="num-badge">1</span>戦略から実務まで一貫対応</h3><p style="font-size:11.5px;color:var(--gray);line-height:1.7">課題整理だけで終わらず、実際の採用業務まで実行します。</p></div>
-      <div class="card" style="padding:24px 22px"><h3><span class="num-badge">2</span>求職者コミュニケーション改善</h3><p style="font-size:11.5px;color:var(--gray);line-height:1.7">求人票、スカウト、説明会、面接、内定フォローまで情報を整理します。</p></div>
-      <div class="card" style="padding:24px 22px"><h3><span class="num-badge">3</span>採用数値をもとに改善</h3><p style="font-size:11.5px;color:var(--gray);line-height:1.7">応募数だけでなく、応募率・面接設定率・通過率・辞退率を確認します。</p></div>
-      <div class="card" style="padding:24px 22px"><h3><span class="num-badge">4</span>新卒・中途・紹介・イベントを横断</h3><p style="font-size:11.5px;color:var(--gray);line-height:1.7">一つの手法に限定せず、課題に合った方法を組み合わせます。</p></div>
-      <div class="card" style="padding:24px 22px"><h3><span class="num-badge">5</span>地方・不人気業種の採用に強い</h3><p style="font-size:11.5px;color:var(--gray);line-height:1.7">知名度だけでは採用しにくい企業の魅力を言語化し届けます。</p></div>
-      <div class="card" style="padding:24px 22px"><h3><span class="num-badge">6</span>支援終了後に運用できる状態へ</h3><p style="font-size:11.5px;color:var(--gray);line-height:1.7">文面、数値管理、フロー、マニュアル、ノウハウを社内へ残します。</p></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;border:1px solid var(--line)">
+      <div style="padding:20px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)"><h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px"><span class="idx">01</span>&nbsp; 戦略から実務まで一貫対応</h3><p style="font-size:11px;color:var(--g700);line-height:1.7">課題整理だけで終わらず、実際の採用業務まで実行します。</p></div>
+      <div style="padding:20px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)"><h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px"><span class="idx">02</span>&nbsp; 求職者コミュニケーション改善</h3><p style="font-size:11px;color:var(--g700);line-height:1.7">求人票、スカウト、説明会、面接、内定フォローまで情報を整理します。</p></div>
+      <div style="padding:20px 20px;border-bottom:1px solid var(--line)"><h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px"><span class="idx">03</span>&nbsp; 採用数値をもとに改善</h3><p style="font-size:11px;color:var(--g700);line-height:1.7">応募数だけでなく、応募率・面接設定率・通過率・辞退率を確認します。</p></div>
+      <div style="padding:20px 20px;border-right:1px solid var(--line)"><h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px"><span class="idx">04</span>&nbsp; 新卒・中途・紹介・イベントを横断</h3><p style="font-size:11px;color:var(--g700);line-height:1.7">一つの手法に限定せず、課題に合った方法を組み合わせます。</p></div>
+      <div style="padding:20px 20px;border-right:1px solid var(--line)"><h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px"><span class="idx">05</span>&nbsp; 地方・不人気業種の採用に強い</h3><p style="font-size:11px;color:var(--g700);line-height:1.7">知名度だけでは採用しにくい企業の魅力を言語化し届けます。</p></div>
+      <div style="padding:20px 20px"><h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px"><span class="idx">06</span>&nbsp; 支援終了後に運用できる状態へ</h3><p style="font-size:11px;color:var(--g700);line-height:1.7">文面、数値管理、フロー、マニュアル、ノウハウを社内へ残します。</p></div>
     </div>
   </div>
 
-  <div class="pagefoot"><span>AIKASU 社外人事サービス</span><span>07</span></div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス</span><span>07</span></div>
 </section>
 
 <!-- ============ PAGE 7: 必要な部分だけ依頼できます ============ -->
 <section class="page">
-  <div class="eyebrow"><span class="bar"></span>07 &nbsp;支援メニュー</div>
+  <div class="kicker"><span class="no">07</span><span class="label">支援メニュー</span><span class="rule"></span></div>
   <h1 class="h1">必要な部分だけ、依頼できます。</h1>
   <p class="lead">採用課題に応じて、支援範囲を組み合わせます。</p>
 
-  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;flex:1">
-    <div class="card" style="padding:16px 14px">
-      <h3 style="font-size:12.5px"><span class="num-badge" style="width:20px;height:20px;font-size:10px">A</span>戦略・設計支援</h3>
-      <ul style="font-size:11px"><li>採用計画の整理</li><li>人材要件・ターゲット設計</li><li>採用手法・媒体の選定</li><li>採用予算の整理</li><li>KPI・選考フロー設計</li><li>採用会議の設計</li></ul>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);flex:1;border:1px solid var(--line)">
+    <div style="padding:16px 14px;border-right:1px solid var(--line)">
+      <h3 style="font-size:12px;font-weight:700;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line-soft)"><span class="idx">A</span>&nbsp; 戦略・設計支援</h3>
+      <ul class="plain" style="font-size:10.8px"><li>採用計画の整理</li><li>人材要件・ターゲット設計</li><li>採用手法・媒体の選定</li><li>採用予算の整理</li><li>KPI・選考フロー設計</li><li>採用会議の設計</li></ul>
     </div>
-    <div class="card" style="padding:16px 14px">
-      <h3 style="font-size:12.5px"><span class="num-badge" style="width:20px;height:20px;font-size:10px">B</span>採用コンテンツ支援</h3>
-      <ul style="font-size:11px"><li>求人票・募集記事</li><li>採用サイト原稿</li><li>スカウト文面</li><li>社員インタビュー</li><li>会社説明会資料</li><li>採用動画・SNS</li></ul>
+    <div style="padding:16px 14px;border-right:1px solid var(--line)">
+      <h3 style="font-size:12px;font-weight:700;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line-soft)"><span class="idx">B</span>&nbsp; 採用コンテンツ支援</h3>
+      <ul class="plain" style="font-size:10.8px"><li>求人票・募集記事</li><li>採用サイト原稿</li><li>スカウト文面</li><li>社員インタビュー</li><li>会社説明会資料</li><li>採用動画・SNS</li></ul>
     </div>
-    <div class="card" style="padding:16px 14px">
-      <h3 style="font-size:12.5px"><span class="num-badge" style="width:20px;height:20px;font-size:10px">C</span>母集団形成支援</h3>
-      <ul style="font-size:11px"><li>求人媒体の運用</li><li>ダイレクトスカウト</li><li>紹介会社の開拓・管理</li><li>学生集客</li><li>合同説明会・採用イベント</li><li>SNS・採用広報</li></ul>
+    <div style="padding:16px 14px;border-right:1px solid var(--line)">
+      <h3 style="font-size:12px;font-weight:700;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line-soft)"><span class="idx">C</span>&nbsp; 母集団形成支援</h3>
+      <ul class="plain" style="font-size:10.8px"><li>求人媒体の運用</li><li>ダイレクトスカウト</li><li>紹介会社の開拓・管理</li><li>学生集客</li><li>合同説明会・採用イベント</li><li>SNS・採用広報</li></ul>
     </div>
-    <div class="card" style="padding:16px 14px">
-      <h3 style="font-size:12.5px"><span class="num-badge" style="width:20px;height:20px;font-size:10px">D</span>採用実務支援</h3>
-      <ul style="font-size:11px"><li>応募者対応</li><li>面接日程調整</li><li>選考進捗管理</li><li>採用管理表の更新</li><li>現場面接官との連携</li><li>内定者フォロー</li></ul>
+    <div style="padding:16px 14px;border-right:1px solid var(--line)">
+      <h3 style="font-size:12px;font-weight:700;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line-soft)"><span class="idx">D</span>&nbsp; 採用実務支援</h3>
+      <ul class="plain" style="font-size:10.8px"><li>応募者対応</li><li>面接日程調整</li><li>選考進捗管理</li><li>採用管理表の更新</li><li>現場面接官との連携</li><li>内定者フォロー</li></ul>
     </div>
-    <div class="card" style="padding:16px 14px">
-      <h3 style="font-size:12.5px"><span class="num-badge" style="width:20px;height:20px;font-size:10px">E</span>改善・仕組み化支援</h3>
-      <ul style="font-size:11px"><li>採用KPI分析</li><li>歩留まり改善</li><li>応募・辞退理由の分析</li><li>業務フローの標準化</li><li>マニュアル作成</li><li>社内担当者への引き継ぎ</li></ul>
+    <div style="padding:16px 14px">
+      <h3 style="font-size:12px;font-weight:700;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line-soft)"><span class="idx">E</span>&nbsp; 改善・仕組み化支援</h3>
+      <ul class="plain" style="font-size:10.8px"><li>採用KPI分析</li><li>歩留まり改善</li><li>応募・辞退理由の分析</li><li>業務フローの標準化</li><li>マニュアル作成</li><li>社内担当者への引き継ぎ</li></ul>
     </div>
   </div>
 
-  <div class="pagefoot"><span>AIKASU 社外人事サービス</span><span>08</span></div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス</span><span>08</span></div>
 </section>
 
 <!-- ============ PAGE 8: 企業ごとに支援の形を変える ============ -->
 <section class="page">
-  <div class="eyebrow"><span class="bar"></span>08 &nbsp;支援パターン</div>
+  <div class="kicker"><span class="no">08</span><span class="label">支援パターン</span><span class="rule"></span></div>
   <h1 class="h1">企業ごとに、支援の形を変えます。</h1>
   <p class="lead">よくある状況に応じて、4つの支援パターンをご用意しています。</p>
 
   <div style="flex:1;display:flex;align-items:center">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%">
-      <div class="card" style="padding:24px 26px">
-        <h3><span class="tag">パターン1</span>&nbsp;実務の一部を任せたい</h3>
-        <p style="font-size:11px;color:var(--muted);margin:8px 0">応募者への返信が遅れている／面接調整に時間がかかっている／スカウトを送る時間がない</p>
-        <div style="font-size:11.5px;color:var(--gray)"><b style="color:var(--red)">支援例：</b>応募者対応・面接調整・スカウト送信・採用管理表の更新</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;width:100%;border:1px solid var(--line)">
+      <div style="padding:22px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)">
+        <h3 style="font-size:13px;font-weight:700;margin-bottom:10px"><span class="idx">01</span>&nbsp; 実務の一部を任せたい</h3>
+        <p style="font-size:11px;color:var(--g500);margin:6px 0">応募者への返信が遅れている／面接調整に時間がかかっている／スカウトを送る時間がない</p>
+        <div style="font-size:11px;color:var(--g700);border-top:1px solid var(--line-soft);padding-top:8px;margin-top:8px"><b style="color:var(--red)">支援例　</b>応募者対応・面接調整・スカウト送信・採用管理表の更新</div>
       </div>
-      <div class="card" style="padding:24px 26px">
-        <h3><span class="tag">パターン2</span>&nbsp;採用活動を立て直したい</h3>
-        <p style="font-size:11px;color:var(--muted);margin:8px 0">応募が集まらない／媒体を増やしても成果が変わらない／選考辞退が多い</p>
-        <div style="font-size:11.5px;color:var(--gray)"><b style="color:var(--red)">支援例：</b>課題診断・ターゲット再設計・求人/スカウト改善・KPI管理・定例改善会議</div>
+      <div style="padding:22px 26px;border-bottom:1px solid var(--line)">
+        <h3 style="font-size:13px;font-weight:700;margin-bottom:10px"><span class="idx">02</span>&nbsp; 採用活動を立て直したい</h3>
+        <p style="font-size:11px;color:var(--g500);margin:6px 0">応募が集まらない／媒体を増やしても成果が変わらない／選考辞退が多い</p>
+        <div style="font-size:11px;color:var(--g700);border-top:1px solid var(--line-soft);padding-top:8px;margin-top:8px"><b style="color:var(--red)">支援例　</b>課題診断・ターゲット再設計・求人/スカウト改善・KPI管理・定例改善会議</div>
       </div>
-      <div class="card" style="padding:24px 26px">
-        <h3><span class="tag">パターン3</span>&nbsp;採用担当者がいない・足りない</h3>
-        <p style="font-size:11px;color:var(--muted);margin:8px 0">総務が採用を兼務／採用担当者が退職／新卒採用を始めたい／体制が追いつかない</p>
-        <div style="font-size:11.5px;color:var(--gray)"><b style="color:var(--red)">支援例：</b>社外採用担当として実務を推進・採用会議・媒体/紹介会社管理・レポーティング</div>
+      <div style="padding:22px 26px;border-right:1px solid var(--line)">
+        <h3 style="font-size:13px;font-weight:700;margin-bottom:10px"><span class="idx">03</span>&nbsp; 採用担当者がいない・足りない</h3>
+        <p style="font-size:11px;color:var(--g500);margin:6px 0">総務が採用を兼務／採用担当者が退職／新卒採用を始めたい／体制が追いつかない</p>
+        <div style="font-size:11px;color:var(--g700);border-top:1px solid var(--line-soft);padding-top:8px;margin-top:8px"><b style="color:var(--red)">支援例　</b>社外採用担当として実務を推進・採用会議・媒体/紹介会社管理・レポーティング</div>
       </div>
-      <div class="card" style="padding:24px 26px">
-        <h3><span class="tag">パターン4</span>&nbsp;一時的に体制を強化したい</h3>
-        <p style="font-size:11px;color:var(--muted);margin:8px 0">新卒採用の繁忙期／新店舗・新拠点の立ち上げ／大量採用／欠員による緊急採用</p>
-        <div style="font-size:11.5px;color:var(--gray)"><b style="color:var(--red)">支援例：</b>必要な期間と業務を限定し、採用体制を一時的に増強</div>
+      <div style="padding:22px 26px">
+        <h3 style="font-size:13px;font-weight:700;margin-bottom:10px"><span class="idx">04</span>&nbsp; 一時的に体制を強化したい</h3>
+        <p style="font-size:11px;color:var(--g500);margin:6px 0">新卒採用の繁忙期／新店舗・新拠点の立ち上げ／大量採用／欠員による緊急採用</p>
+        <div style="font-size:11px;color:var(--g700);border-top:1px solid var(--line-soft);padding-top:8px;margin-top:8px"><b style="color:var(--red)">支援例　</b>必要な期間と業務を限定し、採用体制を一時的に増強</div>
       </div>
     </div>
   </div>
 
-  <div class="pagefoot"><span>AIKASU 社外人事サービス</span><span>09</span></div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス</span><span>09</span></div>
 </section>
 
 <!-- ============ PAGE 9: 導入後に目指す状態 ============ -->
 <section class="page">
-  <div class="eyebrow"><span class="bar"></span>09 &nbsp;導入効果</div>
-  <h1 class="h1">採用担当者が忙しい状態から、<span class="accent">採用活動を改善できる状態へ。</span></h1>
+  <div class="kicker"><span class="no">09</span><span class="label">導入効果</span><span class="rule"></span></div>
+  <h1 class="h1">採用担当者が忙しい状態から、<u>採用活動を改善できる状態へ。</u></h1>
 
   <table class="cmp" style="flex:1">
     <thead><tr><th style="width:46%">導入前</th><th>導入後</th></tr></thead>
@@ -482,78 +498,78 @@ table.cmp tr.hl td.strong{color:var(--red)}
     </tbody>
   </table>
 
-  <div class="callout" style="margin-top:20px">AIKASUが増やしたいのは、採用担当者の作業量ではなく、<span class="accent">採用成果につながる時間</span>です。</div>
-  <div class="pagefoot"><span>AIKASU 社外人事サービス</span><span>10</span></div>
+  <div class="keymsg" style="margin-top:18px"><div class="bar"></div><p>AIKASUが増やしたいのは、採用担当者の作業量ではなく、<u>採用成果につながる時間</u>です。</p></div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス</span><span>10</span></div>
 </section>
 
 <!-- ============ PAGE 10: 支援の進め方 ============ -->
 <section class="page">
-  <div class="eyebrow"><span class="bar"></span>10 &nbsp;導入プロセス</div>
+  <div class="kicker"><span class="no">10</span><span class="label">導入プロセス</span><span class="rule"></span></div>
   <h1 class="h1">支援の進め方</h1>
   <p class="lead">現状整理から仕組み化まで、6つのステップで進めます。</p>
 
   <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
-    <div style="display:flex;gap:0;align-items:stretch">
-      <div class="card" style="flex:1;border-radius:0;border-left:3px solid var(--red)">
-        <div class="tag" style="margin-bottom:8px">STEP 1</div>
-        <h3 style="color:var(--dark);font-size:13px">現状整理</h3>
-        <p style="font-size:11px;color:var(--gray);line-height:1.6">採用人数、職種、期限、体制、利用媒体、応募数、選考状況を確認します。</p>
+    <div style="display:flex;align-items:stretch;border:1px solid var(--line)">
+      <div style="flex:1;padding:18px 16px;border-right:1px solid var(--line)">
+        <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:1px;margin-bottom:10px">STEP 01</div>
+        <h3 style="color:var(--ink);font-size:12.5px;font-weight:700;margin-bottom:8px">現状整理</h3>
+        <p style="font-size:10.5px;color:var(--g700);line-height:1.6">採用人数、職種、期限、体制、利用媒体、応募数、選考状況を確認します。</p>
       </div>
-      <div class="card" style="flex:1;border-radius:0;border-left:3px solid var(--red)">
-        <div class="tag" style="margin-bottom:8px">STEP 2</div>
-        <h3 style="color:var(--dark);font-size:13px">課題診断</h3>
-        <p style="font-size:11px;color:var(--gray);line-height:1.6">戦略設計・母集団形成・コミュニケーション・改善運用の4機能でボトルネックを特定します。</p>
+      <div style="flex:1;padding:18px 16px;border-right:1px solid var(--line)">
+        <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:1px;margin-bottom:10px">STEP 02</div>
+        <h3 style="color:var(--ink);font-size:12.5px;font-weight:700;margin-bottom:8px">課題診断</h3>
+        <p style="font-size:10.5px;color:var(--g700);line-height:1.6">戦略設計・母集団形成・コミュニケーション・改善運用の4機能でボトルネックを特定します。</p>
       </div>
-      <div class="card" style="flex:1;border-radius:0;border-left:3px solid var(--red)">
-        <div class="tag" style="margin-bottom:8px">STEP 3</div>
-        <h3 style="color:var(--dark);font-size:13px">支援範囲の設計</h3>
-        <p style="font-size:11px;color:var(--gray);line-height:1.6">社内で行う業務と、AIKASUが担う業務を整理します。</p>
+      <div style="flex:1;padding:18px 16px;border-right:1px solid var(--line)">
+        <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:1px;margin-bottom:10px">STEP 03</div>
+        <h3 style="color:var(--ink);font-size:12.5px;font-weight:700;margin-bottom:8px">支援範囲の設計</h3>
+        <p style="font-size:10.5px;color:var(--g700);line-height:1.6">社内で行う業務と、AIKASUが担う業務を整理します。</p>
       </div>
-      <div class="card" style="flex:1;border-radius:0;border-left:3px solid var(--red)">
-        <div class="tag" style="margin-bottom:8px">STEP 4</div>
-        <h3 style="color:var(--dark);font-size:13px">実行開始</h3>
-        <p style="font-size:11px;color:var(--gray);line-height:1.6">優先度の高い業務から着手します。</p>
+      <div style="flex:1;padding:18px 16px;border-right:1px solid var(--line)">
+        <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:1px;margin-bottom:10px">STEP 04</div>
+        <h3 style="color:var(--ink);font-size:12.5px;font-weight:700;margin-bottom:8px">実行開始</h3>
+        <p style="font-size:10.5px;color:var(--g700);line-height:1.6">優先度の高い業務から着手します。</p>
       </div>
-      <div class="card" style="flex:1;border-radius:0;border-left:3px solid var(--red)">
-        <div class="tag" style="margin-bottom:8px">STEP 5</div>
-        <h3 style="color:var(--dark);font-size:13px">定例改善</h3>
-        <p style="font-size:11px;color:var(--gray);line-height:1.6">採用数値、候補者の反応、現場の状況を確認し、施策を改善します。</p>
+      <div style="flex:1;padding:18px 16px;border-right:1px solid var(--line)">
+        <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:1px;margin-bottom:10px">STEP 05</div>
+        <h3 style="color:var(--ink);font-size:12.5px;font-weight:700;margin-bottom:8px">定例改善</h3>
+        <p style="font-size:10.5px;color:var(--g700);line-height:1.6">採用数値、候補者の反応、現場の状況を確認し、施策を改善します。</p>
       </div>
-      <div class="card" style="flex:1;border-radius:0;border-left:3px solid var(--red);background:var(--red-tint)">
-        <div class="tag" style="margin-bottom:8px;background:var(--dark)">STEP 6</div>
-        <h3 style="color:var(--red);font-size:13px">仕組み化・引き継ぎ</h3>
-        <p style="font-size:11px;color:var(--gray);line-height:1.6">必要に応じて、文面・フロー・管理表・マニュアルを整備します。</p>
+      <div style="flex:1;padding:18px 16px;background:var(--tint)">
+        <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:1px;margin-bottom:10px">STEP 06</div>
+        <h3 style="color:var(--ink);font-size:12.5px;font-weight:700;margin-bottom:8px">仕組み化・引き継ぎ</h3>
+        <p style="font-size:10.5px;color:var(--g700);line-height:1.6">必要に応じて、文面・フロー・管理表・マニュアルを整備します。</p>
       </div>
     </div>
 
-    <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:30px;font-size:12px;font-weight:700;color:var(--gray)">
-      <span>診断</span><span style="color:var(--red)">→</span><span>支援設計</span><span style="color:var(--red)">→</span><span>実行</span><span style="color:var(--red)">→</span><span>改善</span><span style="color:var(--red)">→</span><span>仕組み化</span>
+    <div style="display:flex;justify-content:center;align-items:center;gap:10px;margin-top:26px;font-size:11.5px;font-weight:700;color:var(--g700)">
+      <span>診断</span><span style="color:var(--red)">―</span><span>支援設計</span><span style="color:var(--red)">―</span><span>実行</span><span style="color:var(--red)">―</span><span>改善</span><span style="color:var(--red)">―</span><span>仕組み化</span>
     </div>
   </div>
 
-  <div class="pagefoot"><span>AIKASU 社外人事サービス</span><span>11</span></div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス</span><span>11</span></div>
 </section>
 
 <!-- ============ PAGE 11: 支援事例 ============ -->
 <section class="page">
-  <div class="eyebrow"><span class="bar"></span>11 &nbsp;支援事例</div>
+  <div class="kicker"><span class="no">11</span><span class="label">支援事例</span><span class="rule"></span></div>
   <h1 class="h1 small">支援事例</h1>
-  <div style="background:var(--light);border-radius:8px;padding:10px 16px;font-size:11px;color:var(--muted);margin-bottom:16px">※ 本ページは事例掲載用のフォーマットです。数値が確認できていないものは掲載しません。仮の成果を示す場合は必ず「支援イメージ」と表記します。</div>
+  <div style="border:1px solid var(--line);padding:9px 16px;font-size:10.5px;color:var(--g500);margin-bottom:16px">※ 本ページは事例掲載用のフォーマットです。数値が確認できていないものは掲載しません。仮の成果を示す場合は必ず「支援イメージ」と表記します。</div>
 
   <div class="cols-2" style="gap:24px">
     <div>
-      <div class="card" style="margin-bottom:14px">
+      <div class="panel top" style="margin-bottom:14px">
         <h3>企業情報</h3>
         <ul style="columns:2"><li>業種</li><li>従業員数</li><li>採用職種</li><li>採用人数</li><li>支援期間</li></ul>
       </div>
-      <div class="card" style="margin-bottom:14px">
+      <div class="panel top" style="margin-bottom:14px">
         <h3>導入前の課題</h3>
         <ul>
           <li>採用担当者が他業務と兼務</li><li>応募対応やスカウトが止まっていた</li>
           <li>媒体ごとの成果を確認できていなかった</li><li>選考辞退の理由を把握できていなかった</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="panel top">
         <h3>AIKASUの支援</h3>
         <ul style="columns:2">
           <li>採用課題の整理</li><li>ターゲット・求人見直し</li><li>スカウト運用</li>
@@ -562,37 +578,37 @@ table.cmp tr.hl td.strong{color:var(--red)}
       </div>
     </div>
     <div>
-      <div class="card" style="margin-bottom:14px">
+      <div class="panel top" style="margin-bottom:14px">
         <h3>支援による変化</h3>
         <ul>
           <li>応募者対応の速度が安定</li><li>スカウトを継続的に運用</li><li>チャネル別の成果を把握</li>
           <li>選考辞退の原因を特定</li><li>改善する会議が定着</li>
         </ul>
       </div>
-      <div class="card" style="margin-bottom:14px">
+      <div class="panel top" style="margin-bottom:14px">
         <h3>社内に残ったもの</h3>
         <ul style="columns:2">
           <li>採用KPI管理表</li><li>求人票・スカウト文面</li><li>対応テンプレート</li>
           <li>採用業務フロー</li><li>面接官向け資料</li><li>運用マニュアル</li>
         </ul>
       </div>
-      <div class="card" style="background:var(--red-tint);border-color:#f4c9cf">
-        <h3>実績数値の掲載例 <span style="font-size:10px;color:var(--muted);font-weight:400">（支援イメージ）</span></h3>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:10.5px;color:var(--gray);font-weight:700">
-          <span style="background:#fff;border-radius:6px;padding:5px 10px">応募数</span><span style="background:#fff;border-radius:6px;padding:5px 10px">面接設定率</span>
-          <span style="background:#fff;border-radius:6px;padding:5px 10px">選考通過率</span><span style="background:#fff;border-radius:6px;padding:5px 10px">内定承諾率</span>
-          <span style="background:#fff;border-radius:6px;padding:5px 10px">採用単価</span><span style="background:#fff;border-radius:6px;padding:5px 10px">採用期間</span>
+      <div class="panel" style="border:1px solid var(--ink)">
+        <h3 style="border-bottom-color:var(--line-soft)">実績数値の掲載例 <span style="font-size:9.5px;color:var(--g500);font-weight:400">（支援イメージ）</span></h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:10.3px;color:var(--g700);font-weight:700">
+          <span style="border:1px solid var(--line);padding:5px 10px">応募数</span><span style="border:1px solid var(--line);padding:5px 10px">面接設定率</span>
+          <span style="border:1px solid var(--line);padding:5px 10px">選考通過率</span><span style="border:1px solid var(--line);padding:5px 10px">内定承諾率</span>
+          <span style="border:1px solid var(--line);padding:5px 10px">採用単価</span><span style="border:1px solid var(--line);padding:5px 10px">採用期間</span>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="pagefoot"><span>AIKASU 社外人事サービス</span><span>12</span></div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス</span><span>12</span></div>
 </section>
 
 <!-- ============ PAGE 12: 他の採用サービスとの違い ============ -->
 <section class="page">
-  <div class="eyebrow"><span class="bar"></span>12 &nbsp;他サービスとの違い</div>
+  <div class="kicker"><span class="no">12</span><span class="label">他サービスとの違い</span><span class="rule"></span></div>
   <h1 class="h1">採用課題に応じて、サービスを使い分ける必要があります。</h1>
 
   <table class="cmp" style="flex:1">
@@ -606,18 +622,18 @@ table.cmp tr.hl td.strong{color:var(--red)}
     </tbody>
   </table>
 
-  <div class="callout" style="margin-top:22px">AIKASUは、特定の媒体や採用手法を売るのではなく、<span class="accent">企業ごとの採用課題から必要な打ち手を設計します。</span></div>
-  <div class="pagefoot"><span>AIKASU 社外人事サービス</span><span>13</span></div>
+  <div class="keymsg" style="margin-top:18px"><div class="bar"></div><p>AIKASUは、特定の媒体や採用手法を売るのではなく、<u>企業ごとの採用課題から必要な打ち手を設計します。</u></p></div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス</span><span>13</span></div>
 </section>
 
 <!-- ============ PAGE 13: CTA ============ -->
 <section class="page">
-  <div class="eyebrow"><span class="bar"></span>13 &nbsp;次のステップ</div>
+  <div class="kicker"><span class="no">13</span><span class="label">次のステップ</span><span class="rule"></span></div>
   <h1 class="h1">まずは、採用課題を整理しませんか。</h1>
   <p class="lead">媒体を増やす前に、どこで採用が止まっているかを確認します。</p>
 
-  <div class="cols-2" style="gap:30px">
-    <div class="card">
+  <div class="cols-2" style="gap:28px">
+    <div class="panel top">
       <h3>初回相談で整理する内容</h3>
       <ul>
         <li>今後採用したい人数・職種・期限</li><li>現在の採用体制</li>
@@ -626,7 +642,7 @@ table.cmp tr.hl td.strong{color:var(--red)}
         <li>選考辞退・内定辞退の状況</li><li>採用活動で改善したいこと</li>
       </ul>
     </div>
-    <div class="card">
+    <div class="panel top">
       <h3>初回相談でお渡しするもの</h3>
       <ul>
         <li>現在の採用課題の整理</li><li>採用プロセス上のボトルネック</li>
@@ -636,64 +652,85 @@ table.cmp tr.hl td.strong{color:var(--red)}
     </div>
   </div>
 
-  <div style="margin-top:26px;background:var(--dark);border-radius:14px;padding:26px 40px;text-align:center">
-    <div style="display:inline-block;background:var(--red);color:#fff;font-size:18px;font-weight:900;padding:14px 40px;border-radius:30px;margin-bottom:12px">無料採用改善診断を申し込む</div>
-    <p style="color:#ddd;font-size:12.5px;line-height:1.8">採用活動をすべて任せる必要はありません。まずは、現在の採用状況を整理するところからご相談ください。</p>
+  <div style="margin-top:24px;border:1px solid var(--ink);padding:24px 40px;text-align:center">
+    <div style="display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--red);color:var(--red);font-size:15px;font-weight:700;padding:12px 32px;margin-bottom:12px;letter-spacing:.5px">無料採用改善診断を申し込む<span>→</span></div>
+    <p style="color:var(--g700);font-size:12px;line-height:1.8">採用活動をすべて任せる必要はありません。まずは、現在の採用状況を整理するところからご相談ください。</p>
   </div>
 
-  <div class="pagefoot"><span>AIKASU 社外人事サービス</span><span>14</span></div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス</span><span>14</span></div>
 </section>
 
 <!-- ============ PAGE 14: 最終メッセージ ============ -->
 <section class="page dark" style="justify-content:center;align-items:center;text-align:center;padding-top:0">
-  <div style="position:absolute;top:56px;left:88px;font-size:13px;font-weight:900;letter-spacing:4px;color:#ff7a86">AIKASU</div>
-  <div style="max-width:820px">
-    <p style="font-size:16px;line-height:2.1;color:#e6e6e6;margin-bottom:26px">
+  <div style="position:absolute;top:52px;left:84px;font-size:12px;font-weight:700;letter-spacing:4px;color:#fff">AIKASU</div>
+  <div style="position:absolute;top:80px;left:84px;right:84px;height:1px;background:#3a3a3a"></div>
+  <div style="max-width:780px">
+    <p style="font-size:15px;line-height:2.1;color:#d8d8d8;margin-bottom:24px">
       私たちは、採用を代行するだけの会社ではありません。<br>
       応募者対応やスカウトなどの実務を担うことは、<br>採用活動を前へ進めるための手段です。
     </p>
-    <p style="font-size:16px;line-height:2.1;color:#e6e6e6;margin-bottom:26px">
+    <p style="font-size:15px;line-height:2.1;color:#d8d8d8;margin-bottom:24px">
       AIKASUが目指しているのは、<br>支援期間中だけ採用できる状態ではありません。
     </p>
-    <p style="font-size:16px;line-height:2.1;color:#e6e6e6;margin-bottom:30px">
+    <p style="font-size:15px;line-height:2.1;color:#d8d8d8;margin-bottom:28px">
       採用課題を数値で把握し、<br>求職者に伝える内容を改善し、<br>必要な施策を継続的に実行できる。
     </p>
-    <div style="width:60px;height:2px;background:var(--red);margin:0 auto 30px"></div>
-    <p style="font-size:22px;font-weight:900;line-height:1.8;color:#fff;margin-bottom:16px">
-      企業の中に、<span style="color:#ff7a86">採用を動かし続けられる体制</span>を残すこと。
+    <div style="width:44px;height:1px;background:var(--red);margin:0 auto 28px"></div>
+    <p style="font-size:20px;font-weight:700;line-height:1.8;color:#fff;margin-bottom:16px">
+      企業の中に、<span style="color:var(--red)">採用を動かし続けられる体制</span>を残すこと。
     </p>
-    <p style="font-size:15px;color:#aaa">それが、AIKASUの社外人事サービスです。</p>
+    <p style="font-size:13.5px;color:#8a8a8a">それが、AIKASUの社外人事サービスです。</p>
   </div>
-  <div style="position:absolute;bottom:40px;font-size:10.5px;color:#777;letter-spacing:1px">AIKASU 社外人事サービス</div>
+  <div style="position:absolute;bottom:36px;left:84px;font-size:10px;color:#6e6e6e;letter-spacing:1px">AIKASU 社外人事サービス</div>
+  <div style="position:absolute;bottom:36px;right:84px;font-size:10px;color:#6e6e6e;letter-spacing:1px">CONFIDENTIAL</div>
 </section>
 
 <!-- ============ PAGE 15: 補足資料 ============ -->
 <section class="page">
-  <div class="eyebrow"><span class="bar"></span>APPENDIX &nbsp;補足資料</div>
+  <div class="kicker"><span class="no">—</span><span class="label">Appendix ・ 補足資料</span><span class="rule"></span></div>
   <h1 class="h1">補足資料</h1>
   <p class="lead">本編の商談状況に応じて、以下を追加します。</p>
 
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex:1">
-    <div class="card" style="display:flex;align-items:center;gap:10px"><span class="num-badge">1</span><span style="font-size:12px;font-weight:700">支援メニュー詳細</span></div>
-    <div class="card" style="display:flex;align-items:center;gap:10px"><span class="num-badge">2</span><span style="font-size:12px;font-weight:700">採用業務一覧と役割分担表</span></div>
-    <div class="card" style="display:flex;align-items:center;gap:10px"><span class="num-badge">3</span><span style="font-size:12px;font-weight:700">採用KPIと支援業務の対応表</span></div>
-    <div class="card" style="display:flex;align-items:center;gap:10px"><span class="num-badge">4</span><span style="font-size:12px;font-weight:700">正社員・業務委託・RPOの比較</span></div>
-    <div class="card" style="display:flex;align-items:center;gap:10px"><span class="num-badge">5</span><span style="font-size:12px;font-weight:700">求人広告・人材紹介・RPOの比較</span></div>
-    <div class="card" style="display:flex;align-items:center;gap:10px"><span class="num-badge">6</span><span style="font-size:12px;font-weight:700">料金プラン</span></div>
-    <div class="card" style="display:flex;align-items:center;gap:10px"><span class="num-badge">7</span><span style="font-size:12px;font-weight:700">導入スケジュール</span></div>
-    <div class="card" style="display:flex;align-items:center;gap:10px"><span class="num-badge">8</span><span style="font-size:12px;font-weight:700">支援事例詳細</span></div>
-    <div class="card" style="display:flex;align-items:center;gap:10px"><span class="num-badge">9</span><span style="font-size:12px;font-weight:700">九州・地方企業における支援実績</span></div>
-    <div class="card" style="display:flex;align-items:center;gap:10px"><span class="num-badge">10</span><span style="font-size:12px;font-weight:700">新卒採用支援メニュー</span></div>
-    <div class="card" style="display:flex;align-items:center;gap:10px"><span class="num-badge">11</span><span style="font-size:12px;font-weight:700">中途採用支援メニュー</span></div>
-    <div class="card" style="display:flex;align-items:center;gap:10px"><span class="num-badge">12</span><span style="font-size:12px;font-weight:700">人材紹介会社の管理支援</span></div>
-    <div class="card" style="display:flex;align-items:center;gap:10px"><span class="num-badge">13</span><span style="font-size:12px;font-weight:700">採用広報・コンテンツ制作例</span></div>
-    <div class="card" style="display:flex;align-items:center;gap:10px"><span class="num-badge">14</span><span style="font-size:12px;font-weight:700">支援メンバー</span></div>
-    <div class="card" style="display:flex;align-items:center;gap:10px"><span class="num-badge">15</span><span style="font-size:12px;font-weight:700">よくある質問</span></div>
-    <div class="card" style="display:flex;align-items:center;gap:10px"><span class="num-badge">16</span><span style="font-size:12px;font-weight:700">会社概要</span></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);flex:1;border:1px solid var(--line)">
+    <div class="app-item">支援メニュー詳細</div>
+    <div class="app-item">採用業務一覧と役割分担表</div>
+    <div class="app-item">採用KPIと支援業務の対応表</div>
+    <div class="app-item last-col">正社員・業務委託・RPOの比較</div>
+    <div class="app-item">求人広告・人材紹介・RPOの比較</div>
+    <div class="app-item">料金プラン</div>
+    <div class="app-item">導入スケジュール</div>
+    <div class="app-item last-col">支援事例詳細</div>
+    <div class="app-item">九州・地方企業における支援実績</div>
+    <div class="app-item">新卒採用支援メニュー</div>
+    <div class="app-item">中途採用支援メニュー</div>
+    <div class="app-item last-col">人材紹介会社の管理支援</div>
+    <div class="app-item no-b">採用広報・コンテンツ制作例</div>
+    <div class="app-item no-b">支援メンバー</div>
+    <div class="app-item no-b">よくある質問</div>
+    <div class="app-item last-col no-b">会社概要</div>
   </div>
 
-  <div class="pagefoot"><span>AIKASU 社外人事サービス</span><span>APPENDIX</span></div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス</span><span>APPENDIX</span></div>
 </section>
+
+<style>
+.plain{list-style:none}
+.plain li{font-size:11.5px;color:var(--g700);padding:3px 0 3px 12px;position:relative;line-height:1.6}
+.plain li::before{content:'';position:absolute;left:0;top:8px;width:5px;height:1px;background:var(--g300)}
+.app-item{position:relative;padding:18px 20px;font-size:12px;font-weight:700;color:var(--ink);border-right:1px solid var(--line);border-bottom:1px solid var(--line);counter-increment:app}
+.app-item.last-col{border-right:none}
+.app-item.no-b{border-bottom:none}
+#appendix-counter{counter-reset:app}
+</style>
+
+<script>
+document.querySelectorAll('.app-item').forEach((el,i)=>{
+  const n=document.createElement('span');
+  n.textContent=(i+1).toString().padStart(2,'0');
+  n.style.cssText='display:block;color:var(--red);font-weight:700;font-size:11px;margin-bottom:8px';
+  el.insertBefore(n, el.firstChild);
+});
+</script>
 
 </body>
 </html>
