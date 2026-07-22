@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>AIKASU 社外人事サービス 補足資料</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#B3122E;
+  --ink:#191919;
+  --g700:#4a4a4a;
+  --g500:#767676;
+  --g300:#a8a8a8;
+  --line:#d6d3d1;
+  --line-soft:#e9e7e5;
+  --tint:#f7f6f5;
+  --paper:#ffffff;
+}
+html,body{width:1280px;background:#dedcda}
+body{font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP','IPAGothic',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"palt"}
+@page{size:1280px 720px;margin:0}
+
+.page{
+  width:1280px;height:720px;position:relative;background:#fff;overflow:hidden;
+  padding:56px 84px 74px;display:flex;flex-direction:column;
+  page-break-after:always;
+}
+.page:last-child{page-break-after:auto}
+
+.kicker{display:flex;align-items:baseline;gap:10px;margin-bottom:18px}
+.kicker .no{font-size:13px;font-weight:700;color:var(--red);letter-spacing:.5px;font-variant-numeric:tabular-nums}
+.kicker .label{font-size:11px;font-weight:700;color:var(--g500);letter-spacing:2.5px;text-transform:uppercase}
+.kicker .rule{flex:1;height:1px;background:var(--line);margin-left:8px}
+
+.h1{font-size:27px;font-weight:700;line-height:1.6;color:var(--ink);margin-bottom:12px;letter-spacing:.2px}
+.h1 u{text-decoration:none;border-bottom:3px solid var(--red);padding-bottom:1px}
+.h1.small{font-size:23px}
+.lead{font-size:13.5px;color:var(--g700);line-height:1.85;margin-bottom:20px}
+.note{font-size:10.5px;color:var(--g500);line-height:1.7}
+
+.keymsg{display:flex;align-items:stretch;gap:16px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 2px}
+.keymsg .bar{width:3px;flex:none;background:var(--red)}
+.keymsg p{font-size:14px;font-weight:700;color:var(--ink);line-height:1.7}
+.keymsg u{text-decoration:none;color:var(--red);border-bottom:1.5px solid var(--red)}
+
+.pagefoot{position:absolute;left:84px;right:84px;bottom:26px;display:flex;justify-content:space-between;align-items:center;font-size:9.5px;color:var(--g500);border-top:1px solid var(--line);padding-top:10px;letter-spacing:.5px}
+.pagefoot .brand{font-weight:700;letter-spacing:2px;color:var(--g500)}
+
+.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;align-items:start}
+
+.panel{background:#fff;border:1px solid var(--line);padding:18px 20px}
+.panel.top{border-top:2px solid var(--red)}
+.panel h3{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;gap:8px}
+.panel ul{list-style:none}
+.panel li{font-size:12.3px;color:var(--g700);padding:3.5px 0 3.5px 13px;position:relative;line-height:1.6}
+.panel li::before{content:'';position:absolute;left:0;top:9px;width:5px;height:1px;background:var(--g300)}
+.plain{list-style:none}
+.plain li{font-size:11.5px;color:var(--g700);padding:3px 0 3px 12px;position:relative;line-height:1.6}
+.plain li::before{content:'';position:absolute;left:0;top:8px;width:5px;height:1px;background:var(--g300)}
+
+.idx{color:var(--red);font-weight:700;font-size:12px;font-variant-numeric:tabular-nums;flex:none}
+
+.tag{display:inline-block;border:1px solid var(--ink);color:var(--ink);font-size:9.5px;font-weight:700;padding:2.5px 9px;letter-spacing:1px}
+.tag.solid{background:var(--ink);border-color:var(--ink);color:#fff}
+.tag.red{border-color:var(--red);color:var(--red)}
+.tag.tbd{border-color:var(--g300);color:var(--g500)}
+
+table.cmp{width:100%;border-collapse:collapse;font-size:12px}
+table.cmp th{background:var(--ink);color:#fff;text-align:left;padding:9px 14px;font-size:11px;font-weight:700;letter-spacing:.5px}
+table.cmp td{padding:9px 14px;border-bottom:1px solid var(--line-soft);color:var(--g700);vertical-align:top}
+table.cmp tr:last-child td{border-bottom:none}
+table.cmp td.strong{color:var(--ink);font-weight:700}
+table.cmp tr.hl td{background:var(--tint);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+table.cmp tr.hl td.strong{color:var(--red)}
+
+/* ---- TBD placeholder block ---- */
+.tbd-box{border:1px dashed var(--g300);background:var(--tint);padding:16px 20px;text-align:center;color:var(--g500);font-size:11px;line-height:1.8}
+.tbd-line{border-bottom:1px dashed var(--line);height:1px;flex:1}
+.fieldrow{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.fieldrow .k{width:120px;flex:none;font-size:11.5px;font-weight:700;color:var(--g700)}
+.fieldrow .v{flex:1;font-size:11.5px;color:var(--g300)}
+</style>
+</head>
+<body>
+
+<!-- ============ A01: 支援メニュー詳細 ============ -->
+<section class="page">
+  <div class="kicker"><span class="no">APPENDIX 01</span><span class="label">支援メニュー詳細</span><span class="rule"></span></div>
+  <h1 class="h1">必要な部分だけを、<u>精度高く実行する。</u></h1>
+  <p class="lead">5つの支援カテゴリごとに、支援内容と主な成果物を整理しています。</p>
+
+  <div style="flex:1;display:flex;align-items:center">
+  <table class="cmp" style="width:100%">
+    <thead><tr><th style="width:17%">区分</th><th style="width:43%">支援内容</th><th>主な成果物</th></tr></thead>
+    <tbody>
+      <tr><td class="strong">A　戦略・設計支援</td><td>採用計画・人材要件・媒体選定・予算・KPI/選考フロー・採用会議の設計</td><td>採用計画書、KPI設計シート、選考フロー図</td></tr>
+      <tr><td class="strong">B　採用コンテンツ支援</td><td>求人票、採用サイト原稿、スカウト文面、説明会資料、動画・SNSの制作</td><td>求人票、スカウト文面、説明会資料一式</td></tr>
+      <tr><td class="strong">C　母集団形成支援</td><td>求人媒体運用、ダイレクトスカウト、紹介会社開拓、イベント・SNS運用</td><td>媒体運用レポート、スカウト送信リスト</td></tr>
+      <tr><td class="strong">D　採用実務支援</td><td>応募者対応、日程調整、選考進捗管理、現場連携、内定者フォロー</td><td>選考管理表、対応履歴、フォロー記録</td></tr>
+      <tr><td class="strong">E　改善・仕組み化支援</td><td>KPI分析、歩留まり改善、業務標準化、マニュアル作成、引き継ぎ</td><td>KPIダッシュボード、業務マニュアル</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note" style="margin-top:10px">※ 各区分の詳細な業務項目は本編 p.8「必要な部分だけ依頼できます」をご参照ください。</div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス ｜ 補足資料</span><span>A-01</span></div>
+</section>
+
+<!-- ============ A02: 採用業務一覧と役割分担表 ============ -->
+<section class="page">
+  <div class="kicker"><span class="no">APPENDIX 02</span><span class="label">採用業務一覧と役割分担表</span><span class="rule"></span></div>
+  <h1 class="h1">「誰が、何を担うか」を<u>明確にする。</u></h1>
+  <p class="lead">採用業務を工程ごとに分解し、標準的な分担モデルを示します。実際の分担は初回相談で個別に設計します。</p>
+
+  <table class="cmp" style="flex:1">
+    <thead><tr><th style="width:40%">業務</th><th style="width:16%">社内</th><th style="width:16%">AIKASU</th><th>備考</th></tr></thead>
+    <tbody>
+      <tr><td>採用計画・人材要件の決定</td><td class="strong">●主体</td><td>○協力</td><td>最終意思決定は社内に残ります</td></tr>
+      <tr><td>求人要件設計・媒体選定</td><td>○協力</td><td class="strong">●主体</td><td>AIKASUが原案を作成</td></tr>
+      <tr><td>求人制作・スカウト文面</td><td>○確認</td><td class="strong">●主体</td><td></td></tr>
+      <tr><td>スカウト送信・媒体運用</td><td>—</td><td class="strong">●主体</td><td></td></tr>
+      <tr><td>応募対応・日程調整</td><td>○一部</td><td class="strong">●主体</td><td>体制により比率調整</td></tr>
+      <tr><td>面接（現場面接官）</td><td class="strong">●主体</td><td>○同席・準備支援</td><td></td></tr>
+      <tr><td>説明会・採用広報</td><td>○一部</td><td class="strong">●主体</td><td></td></tr>
+      <tr><td>内定者フォロー</td><td>○一部</td><td class="strong">●主体</td><td></td></tr>
+      <tr><td>数値分析・改善会議</td><td>○参加</td><td class="strong">●主体</td><td>定例で実施</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note" style="margin-top:10px">● 主体で実行　○ 一部関与・確認　— 対象外（標準モデル。企業ごとに個別設計します）</div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス ｜ 補足資料</span><span>A-02</span></div>
+</section>
+
+<!-- ============ A03: 採用KPIと支援業務の対応表 ============ -->
+<section class="page">
+  <div class="kicker"><span class="no">APPENDIX 03</span><span class="label">採用KPIと支援業務の対応表</span><span class="rule"></span></div>
+  <h1 class="h1">KPIをもとに、<u>支援内容を設計する。</u></h1>
+  <p class="lead">数値の停滞箇所ごとに、対応する支援区分（A〜E）を紐づけて整理します。</p>
+
+  <div style="flex:1;display:flex;align-items:center">
+  <table class="cmp" style="width:100%">
+    <thead><tr><th style="width:20%">KPI</th><th style="width:42%">停滞している場合に疑われる原因</th><th>対応する支援区分</th></tr></thead>
+    <tbody>
+      <tr><td class="strong">応募数</td><td>ターゲット未到達、媒体選定のミスマッチ</td><td>A 戦略・設計 ／ C 母集団形成</td></tr>
+      <tr><td class="strong">応募率</td><td>求人票・スカウト文面が響いていない</td><td>B 採用コンテンツ</td></tr>
+      <tr><td class="strong">面接設定率</td><td>返信速度、日程調整の遅れ</td><td>D 採用実務</td></tr>
+      <tr><td class="strong">選考通過率</td><td>選考フロー・評価基準の未整備</td><td>A 戦略・設計</td></tr>
+      <tr><td class="strong">内定承諾率</td><td>候補者の不安・懸念が未解消</td><td>B コンテンツ ／ D 実務</td></tr>
+      <tr><td class="strong">採用単価</td><td>媒体・紹介会社への依存度が高い</td><td>C 母集団形成 ／ E 改善</td></tr>
+      <tr><td class="strong">採用期間</td><td>工程間の停滞、承認フローの遅延</td><td>E 改善・仕組み化</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス ｜ 補足資料</span><span>A-03</span></div>
+</section>
+
+<!-- ============ A04: 正社員・業務委託・RPOの比較 ============ -->
+<section class="page">
+  <div class="kicker"><span class="no">APPENDIX 04</span><span class="label">正社員・業務委託・RPOの比較</span><span class="rule"></span></div>
+  <h1 class="h1">採用担当者を、<u>どう確保するか。</u></h1>
+  <p class="lead">採用人員の不足に対して、一般的に取り得る3つの選択肢を比較します。</p>
+
+  <div style="flex:1;display:flex;align-items:center">
+  <table class="cmp" style="width:100%">
+    <thead><tr><th style="width:20%">形態</th><th style="width:32%">特徴</th><th style="width:28%">向いている状況</th><th>留意点</th></tr></thead>
+    <tbody>
+      <tr><td class="strong">正社員採用</td><td>長期的に採用機能を内製化できる</td><td>採用業務が恒常的に発生する</td><td>採用・育成に時間がかかる</td></tr>
+      <tr><td class="strong">業務委託（フリーランス）</td><td>特定業務を柔軟に依頼できる</td><td>実務を切り出して依頼したい</td><td>戦略設計やマネジメントは別途必要</td></tr>
+      <tr class="hl"><td class="strong">RPO（AIKASUの社外人事）</td><td>戦略設計から実務・改善・仕組み化まで一貫対応</td><td>採用課題と人員不足が同時に発生している</td><td>支援範囲を初回相談で設計</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス ｜ 補足資料</span><span>A-04</span></div>
+</section>
+
+<!-- ============ A05: 求人広告・人材紹介・RPOの比較 ============ -->
+<section class="page">
+  <div class="kicker"><span class="no">APPENDIX 05</span><span class="label">求人広告・人材紹介・RPOの比較</span><span class="rule"></span></div>
+  <h1 class="h1">母集団形成の手段ごとに、<u>費用構造とリスクが異なる。</u></h1>
+  <p class="lead">同じ「母集団形成」でも、費用の発生タイミングとコントロール可能な範囲が異なります。</p>
+
+  <div style="flex:1;display:flex;align-items:center">
+  <table class="cmp" style="width:100%">
+    <thead><tr><th style="width:18%"></th><th>求人広告</th><th>人材紹介</th><th>RPO（AIKASU）</th></tr></thead>
+    <tbody>
+      <tr><td class="strong">費用の発生</td><td>掲載時（成果に関わらず発生）</td><td>成功報酬（採用時のみ）</td><td>月額（支援範囲に応じて）</td></tr>
+      <tr><td class="strong">母集団の再現性</td><td>媒体力に依存</td><td>紹介会社の稼働に依存</td><td>複数チャネルを組み合わせて設計</td></tr>
+      <tr><td class="strong">コンテンツのコントロール</td><td>企業側で用意</td><td>紹介会社経由で伝達</td><td>AIKASUが設計・制作</td></tr>
+      <tr><td class="strong">ノウハウの蓄積</td><td>社内に残りにくい</td><td>社内に残りにくい</td><td>社内に残す設計を前提</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="keymsg" style="margin-top:18px"><div class="bar"></div><p>どれか一つを選ぶのではなく、<u>課題に応じて組み合わせる</u>ことが前提になります。</p></div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス ｜ 補足資料</span><span>A-05</span></div>
+</section>
+
+<!-- ============ A06: 料金プラン（TBD） ============ -->
+<section class="page">
+  <div class="kicker"><span class="no">APPENDIX 06</span><span class="label">料金プラン</span><span class="rule"></span></div>
+  <h1 class="h1">貴社の課題に応じて、<u>支援範囲と体制を設計します。</u></h1>
+  <p class="lead">AIKASUの社外人事サービスは定価表を設けておらず、支援範囲・稼働時間に応じて個別にお見積りします。以下は構成イメージです。</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;flex:1;border:1px solid var(--line)">
+    <div style="padding:22px 24px;border-right:1px solid var(--line)">
+      <div class="tag tbd" style="margin-bottom:14px">プラン例 01</div>
+      <h3 style="font-size:14px;font-weight:700;margin-bottom:14px">Light</h3>
+      <div class="fieldrow"><span class="k">月額</span><span class="v">要見積り</span></div>
+      <div class="fieldrow"><span class="k">契約期間</span><span class="v">要相談</span></div>
+      <div class="fieldrow"><span class="k">想定稼働</span><span class="v">要相談</span></div>
+      <div class="fieldrow" style="border-bottom:none"><span class="k">支援範囲</span><span class="v">実務の一部（D中心）</span></div>
+    </div>
+    <div style="padding:22px 24px;border-right:1px solid var(--line);background:var(--tint)">
+      <div class="tag red" style="margin-bottom:14px">プラン例 02</div>
+      <h3 style="font-size:14px;font-weight:700;margin-bottom:14px">Standard</h3>
+      <div class="fieldrow"><span class="k">月額</span><span class="v">要見積り</span></div>
+      <div class="fieldrow"><span class="k">契約期間</span><span class="v">要相談</span></div>
+      <div class="fieldrow"><span class="k">想定稼働</span><span class="v">要相談</span></div>
+      <div class="fieldrow" style="border-bottom:none"><span class="k">支援範囲</span><span class="v">戦略〜実務（A・C・D中心）</span></div>
+    </div>
+    <div style="padding:22px 24px">
+      <div class="tag tbd" style="margin-bottom:14px">プラン例 03</div>
+      <h3 style="font-size:14px;font-weight:700;margin-bottom:14px">Full</h3>
+      <div class="fieldrow"><span class="k">月額</span><span class="v">要見積り</span></div>
+      <div class="fieldrow"><span class="k">契約期間</span><span class="v">要相談</span></div>
+      <div class="fieldrow"><span class="k">想定稼働</span><span class="v">要相談</span></div>
+      <div class="fieldrow" style="border-bottom:none"><span class="k">支援範囲</span><span class="v">戦略〜仕組み化（A〜E全域）</span></div>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:14px">※ プラン名・区分はイメージです。実際の料金・体制は初回相談の内容をもとに個別にご提示します。</div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス ｜ 補足資料</span><span>A-06</span></div>
+</section>
+
+<!-- ============ A07: 導入スケジュール ============ -->
+<section class="page">
+  <div class="kicker"><span class="no">APPENDIX 07</span><span class="label">導入スケジュール</span><span class="rule"></span></div>
+  <h1 class="h1">最短スピードでも、<u>丁寧に立ち上げる。</u></h1>
+  <p class="lead">標準的なモデルケースです。貴社の状況・緊急度により前後します。</p>
+
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+    <div style="display:flex;align-items:stretch;border:1px solid var(--line)">
+      <div style="flex:1;padding:18px 16px;border-right:1px solid var(--line)">
+        <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:1px;margin-bottom:10px">WEEK 1-2</div>
+        <h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px">現状整理・課題診断</h3>
+        <p style="font-size:10.5px;color:var(--g700);line-height:1.6">現体制・数値・媒体状況を確認し、4機能でボトルネックを特定します。</p>
+      </div>
+      <div style="flex:1;padding:18px 16px;border-right:1px solid var(--line)">
+        <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:1px;margin-bottom:10px">WEEK 3-4</div>
+        <h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px">支援範囲の設計</h3>
+        <p style="font-size:10.5px;color:var(--g700);line-height:1.6">社内で行う業務とAIKASUが担う業務を整理し、体制を確定します。</p>
+      </div>
+      <div style="flex:1;padding:18px 16px;border-right:1px solid var(--line)">
+        <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:1px;margin-bottom:10px">MONTH 2</div>
+        <h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px">実行開始</h3>
+        <p style="font-size:10.5px;color:var(--g700);line-height:1.6">優先度の高い業務から着手し、初期の運用リズムをつくります。</p>
+      </div>
+      <div style="flex:1;padding:18px 16px;background:var(--tint)">
+        <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:1px;margin-bottom:10px">MONTH 3〜</div>
+        <h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px">定例改善・仕組み化</h3>
+        <p style="font-size:10.5px;color:var(--g700);line-height:1.6">数値と現場の反応を確認しながら改善を継続し、順次仕組み化します。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス ｜ 補足資料</span><span>A-07</span></div>
+</section>
+
+<!-- ============ A08: 支援事例詳細（テンプレート） ============ -->
+<section class="page">
+  <div class="kicker"><span class="no">APPENDIX 08</span><span class="label">支援事例詳細</span><span class="rule"></span></div>
+  <h1 class="h1 small">支援事例（詳細版）</h1>
+  <div style="border:1px solid var(--line);padding:9px 16px;font-size:10.5px;color:var(--g500);margin-bottom:16px">※ 本ページは詳細版の掲載フォーマットです。数値・固有名詞は個別事例をもとに商談時にご紹介します。</div>
+
+  <div class="cols-2" style="gap:24px">
+    <div>
+      <div class="panel top" style="margin-bottom:14px">
+        <h3>企業情報 ／ 課題の背景</h3>
+        <div class="fieldrow"><span class="k">業種・規模</span><span class="v">要記入</span></div>
+        <div class="fieldrow"><span class="k">採用職種・人数</span><span class="v">要記入</span></div>
+        <div class="fieldrow" style="border-bottom:none"><span class="k">支援期間</span><span class="v">要記入</span></div>
+      </div>
+      <div class="panel top">
+        <h3>支援内容タイムライン</h3>
+        <ul>
+          <li>1ヶ月目：課題診断・支援範囲の設計</li>
+          <li>2〜3ヶ月目：求人・スカウト改善、応募対応の運用開始</li>
+          <li>4ヶ月目〜：数値分析にもとづく定例改善</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="panel" style="border:1px solid var(--ink);margin-bottom:14px">
+        <h3 style="border-bottom-color:var(--line-soft)">Before → After（支援イメージ）</h3>
+        <div class="fieldrow"><span class="k">応募数</span><span class="v">要記入　→　要記入</span></div>
+        <div class="fieldrow"><span class="k">面接設定率</span><span class="v">要記入　→　要記入</span></div>
+        <div class="fieldrow" style="border-bottom:none"><span class="k">選考辞退率</span><span class="v">要記入　→　要記入</span></div>
+      </div>
+      <div class="tbd-box">担当者コメント欄（商談時にご紹介する個別事例に応じて記載）</div>
+    </div>
+  </div>
+
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス ｜ 補足資料</span><span>A-08</span></div>
+</section>
+
+<!-- ============ A09: 九州・地方企業における支援実績（TBD） ============ -->
+<section class="page">
+  <div class="kicker"><span class="no">APPENDIX 09</span><span class="label">九州・地方企業における支援実績</span><span class="rule"></span></div>
+  <h1 class="h1">知名度だけでは届かない企業の、<u>採用力をつくる。</u></h1>
+  <p class="lead">地方・不人気業種と呼ばれる企業に共通する課題と、AIKASUが重視する視点です。個別の実績・数値は商談時にご紹介します。</p>
+
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px">
+    <div class="cols-2" style="flex:none">
+      <div class="panel top">
+        <h3>地方企業に共通する課題</h3>
+        <ul>
+          <li>都市部媒体だけでは応募が集まりにくい</li>
+          <li>知名度・情報量で都市部企業に見劣りする</li>
+          <li>採用担当者が総務・労務と兼務している</li>
+          <li>大学・専門学校との接点が限定的</li>
+        </ul>
+      </div>
+      <div class="panel top">
+        <h3>AIKASUが重視する視点</h3>
+        <ul>
+          <li>仕事の魅力・働く理由の言語化</li>
+          <li>地域の求職者が実際に見ている媒体の見極め</li>
+          <li>大学・専門学校・地域紹介会社との接点づくり</li>
+          <li>兼務担当者でも運用できる業務設計</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tbd-box">個別の支援実績・数値（応募数・採用人数等）は、商談の進捗に応じて具体的な事例をご紹介します。</div>
+  </div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス ｜ 補足資料</span><span>A-09</span></div>
+</section>
+
+<!-- ============ A10: 新卒採用支援メニュー ============ -->
+<section class="page">
+  <div class="kicker"><span class="no">APPENDIX 10</span><span class="label">新卒採用支援メニュー</span><span class="rule"></span></div>
+  <h1 class="h1">新卒採用は、<u>母集団の量と質を両立させる。</u></h1>
+  <p class="lead">就活サイト運用からインターンシップ、内定者フォローまで一貫して支援します。</p>
+
+  <div style="flex:1;display:flex;align-items:center">
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;border:1px solid var(--line)">
+    <div style="padding:20px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)"><h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px"><span class="idx">01</span>&nbsp; 就活サイト運用</h3><p style="font-size:11px;color:var(--g700);line-height:1.7">プロフィール・原稿作成からスカウト運用まで対応します。</p></div>
+    <div style="padding:20px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)"><h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px"><span class="idx">02</span>&nbsp; 合同説明会・イベント運営</h3><p style="font-size:11px;color:var(--g700);line-height:1.7">出展準備からブーストーク設計まで支援します。</p></div>
+    <div style="padding:20px 20px;border-bottom:1px solid var(--line)"><h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px"><span class="idx">03</span>&nbsp; 大学・専門学校との接点づくり</h3><p style="font-size:11px;color:var(--g700);line-height:1.7">キャリアセンター・研究室との接点を開拓します。</p></div>
+    <div style="padding:20px 20px;border-right:1px solid var(--line)"><h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px"><span class="idx">04</span>&nbsp; インターンシップ企画</h3><p style="font-size:11px;color:var(--g700);line-height:1.7">選考直結型・キャリア理解型など目的に応じて設計します。</p></div>
+    <div style="padding:20px 20px;border-right:1px solid var(--line)"><h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px"><span class="idx">05</span>&nbsp; ES・面接対策資料</h3><p style="font-size:11px;color:var(--g700);line-height:1.7">評価基準の整理と面接官向けトーク設計を行います。</p></div>
+    <div style="padding:20px 20px"><h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px"><span class="idx">06</span>&nbsp; 内定者フォロー設計</h3><p style="font-size:11px;color:var(--g700);line-height:1.7">内定辞退を防ぐための連絡設計・懇親企画を支援します。</p></div>
+  </div>
+  </div>
+
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス ｜ 補足資料</span><span>A-10</span></div>
+</section>
+
+<!-- ============ A11: 中途採用支援メニュー ============ -->
+<section class="page">
+  <div class="kicker"><span class="no">APPENDIX 11</span><span class="label">中途採用支援メニュー</span><span class="rule"></span></div>
+  <h1 class="h1">中途採用は、<u>スピードと見極めを両立させる。</u></h1>
+  <p class="lead">媒体・スカウト・紹介会社を横断し、必要なタイミングで即戦力人材にアプローチします。</p>
+
+  <div style="flex:1;display:flex;align-items:center">
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;border:1px solid var(--line)">
+    <div style="padding:20px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)"><h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px"><span class="idx">01</span>&nbsp; 求人媒体の選定・運用</h3><p style="font-size:11px;color:var(--g700);line-height:1.7">職種特性に合わせて媒体を選定し、原稿を最適化します。</p></div>
+    <div style="padding:20px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)"><h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px"><span class="idx">02</span>&nbsp; ダイレクトスカウト</h3><p style="font-size:11px;color:var(--g700);line-height:1.7">ターゲット設計から継続的な送信運用まで担います。</p></div>
+    <div style="padding:20px 20px;border-bottom:1px solid var(--line)"><h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px"><span class="idx">03</span>&nbsp; 人材紹介会社の管理</h3><p style="font-size:11px;color:var(--g700);line-height:1.7">複数社の窓口を一本化し、要件のズレを防ぎます。</p></div>
+    <div style="padding:20px 20px;border-right:1px solid var(--line)"><h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px"><span class="idx">04</span>&nbsp; 見極め・面接設計</h3><p style="font-size:11px;color:var(--g700);line-height:1.7">職種ごとの評価基準を整理し、面接の質を担保します。</p></div>
+    <div style="padding:20px 20px;border-right:1px solid var(--line)"><h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px"><span class="idx">05</span>&nbsp; 選考スピードの改善</h3><p style="font-size:11px;color:var(--g700);line-height:1.7">日程調整・連絡フローを見直し、離脱を防ぎます。</p></div>
+    <div style="padding:20px 20px"><h3 style="font-size:12.5px;font-weight:700;margin-bottom:8px"><span class="idx">06</span>&nbsp; オンボーディング設計</h3><p style="font-size:11px;color:var(--g700);line-height:1.7">入社後の早期定着に向けた受け入れ設計を支援します。</p></div>
+  </div>
+  </div>
+
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス ｜ 補足資料</span><span>A-11</span></div>
+</section>
+
+<!-- ============ A12: 人材紹介会社の管理支援 ============ -->
+<section class="page">
+  <div class="kicker"><span class="no">APPENDIX 12</span><span class="label">人材紹介会社の管理支援</span><span class="rule"></span></div>
+  <h1 class="h1">紹介会社を「増やす」のではなく、<u>「使いこなす」。</u></h1>
+  <p class="lead">紹介会社との連携は、数を増やすほど管理負荷が上がり、成果が比例するとは限りません。</p>
+
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px">
+    <div class="cols-2" style="flex:none">
+      <div class="panel top">
+        <h3>よくある課題</h3>
+        <ul>
+          <li>紹介会社ごとに温度差があり、稼働にムラが出る</li>
+          <li>求人要件の伝達が会社ごとにバラバラになる</li>
+          <li>紹介会社との連絡・進捗管理が属人化する</li>
+          <li>手数料・条件の妥当性を検証できていない</li>
+        </ul>
+      </div>
+      <div class="panel top">
+        <h3>AIKASUの支援</h3>
+        <ul>
+          <li>紹介会社の一覧化と稼働状況の可視化</li>
+          <li>求人要件・求人票の統一と定期共有</li>
+          <li>定例連絡・進捗確認の窓口を一本化</li>
+          <li>手数料・契約条件の整理と見直し提案</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="keymsg"><div class="bar"></div><p>紹介会社は母集団形成の一手段。<u>他のチャネルと組み合わせて設計します。</u></p></div>
+  </div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス ｜ 補足資料</span><span>A-12</span></div>
+</section>
+
+<!-- ============ A13: 採用広報・コンテンツ制作例（TBD） ============ -->
+<section class="page">
+  <div class="kicker"><span class="no">APPENDIX 13</span><span class="label">採用広報・コンテンツ制作例</span><span class="rule"></span></div>
+  <h1 class="h1">求職者に届く形で、<u>情報を届ける。</u></h1>
+  <p class="lead">制作可能なコンテンツの種類です。実際の制作サンプルは商談時にご覧いただけます。</p>
+
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);flex:1;border:1px solid var(--line)">
+    <div style="padding:18px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column">
+      <h3 style="font-size:12px;font-weight:700;margin-bottom:10px">求人票・募集記事</h3>
+      <div class="tbd-box" style="flex:1;display:flex;align-items:center;justify-content:center">サンプル<br>ご用意予定</div>
+    </div>
+    <div style="padding:18px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column">
+      <h3 style="font-size:12px;font-weight:700;margin-bottom:10px">社員インタビュー</h3>
+      <div class="tbd-box" style="flex:1;display:flex;align-items:center;justify-content:center">サンプル<br>ご用意予定</div>
+    </div>
+    <div style="padding:18px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column">
+      <h3 style="font-size:12px;font-weight:700;margin-bottom:10px">会社説明会資料</h3>
+      <div class="tbd-box" style="flex:1;display:flex;align-items:center;justify-content:center">サンプル<br>ご用意予定</div>
+    </div>
+    <div style="padding:18px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column">
+      <h3 style="font-size:12px;font-weight:700;margin-bottom:10px">採用動画</h3>
+      <div class="tbd-box" style="flex:1;display:flex;align-items:center;justify-content:center">サンプル<br>ご用意予定</div>
+    </div>
+    <div style="padding:18px 16px;display:flex;flex-direction:column">
+      <h3 style="font-size:12px;font-weight:700;margin-bottom:10px">SNS投稿</h3>
+      <div class="tbd-box" style="flex:1;display:flex;align-items:center;justify-content:center">サンプル<br>ご用意予定</div>
+    </div>
+  </div>
+
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス ｜ 補足資料</span><span>A-13</span></div>
+</section>
+
+<!-- ============ A14: 支援メンバー（TBD） ============ -->
+<section class="page">
+  <div class="kicker"><span class="no">APPENDIX 14</span><span class="label">支援メンバー</span><span class="rule"></span></div>
+  <h1 class="h1">支援メンバー</h1>
+  <p class="lead">貴社の支援体制に応じて、担当メンバーをご紹介します。</p>
+
+  <div style="flex:1;display:flex;align-items:center">
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;width:100%;border:1px solid var(--line)">
+    <div style="padding:22px 22px;border-right:1px solid var(--line)">
+      <div style="width:56px;height:56px;border:1px solid var(--line);margin-bottom:14px"></div>
+      <div class="fieldrow"><span class="k">氏名</span><span class="v">ご紹介は商談時</span></div>
+      <div class="fieldrow"><span class="k">役割</span><span class="v">要記入</span></div>
+      <div class="fieldrow" style="border-bottom:none"><span class="k">経歴</span><span class="v">要記入</span></div>
+    </div>
+    <div style="padding:22px 22px;border-right:1px solid var(--line)">
+      <div style="width:56px;height:56px;border:1px solid var(--line);margin-bottom:14px"></div>
+      <div class="fieldrow"><span class="k">氏名</span><span class="v">ご紹介は商談時</span></div>
+      <div class="fieldrow"><span class="k">役割</span><span class="v">要記入</span></div>
+      <div class="fieldrow" style="border-bottom:none"><span class="k">経歴</span><span class="v">要記入</span></div>
+    </div>
+    <div style="padding:22px 22px">
+      <div style="width:56px;height:56px;border:1px solid var(--line);margin-bottom:14px"></div>
+      <div class="fieldrow"><span class="k">氏名</span><span class="v">ご紹介は商談時</span></div>
+      <div class="fieldrow"><span class="k">役割</span><span class="v">要記入</span></div>
+      <div class="fieldrow" style="border-bottom:none"><span class="k">経歴</span><span class="v">要記入</span></div>
+    </div>
+  </div>
+  </div>
+
+  <div class="note" style="margin-top:10px">※ 実際のアサインメンバーは、支援範囲の確定後にご紹介します。</div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス ｜ 補足資料</span><span>A-14</span></div>
+</section>
+
+<!-- ============ A15: よくある質問 ============ -->
+<section class="page">
+  <div class="kicker"><span class="no">APPENDIX 15</span><span class="label">よくある質問</span><span class="rule"></span></div>
+  <h1 class="h1">よくある質問</h1>
+
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:0;border-top:1px solid var(--line)">
+    <div style="padding:14px 2px;border-bottom:1px solid var(--line);display:flex;gap:16px"><div class="idx" style="font-size:13px">Q</div><div style="flex:1"><p style="font-size:12.5px;font-weight:700;margin-bottom:4px">どのくらいの期間で効果が出ますか。</p><p style="font-size:11.5px;color:var(--g700)">課題や体制により異なります。初回相談で優先順位を整理し、着手可能な施策から効果を確認しながら進めます。</p></div></div>
+    <div style="padding:14px 2px;border-bottom:1px solid var(--line);display:flex;gap:16px"><div class="idx" style="font-size:13px">Q</div><div style="flex:1"><p style="font-size:12.5px;font-weight:700;margin-bottom:4px">契約期間の縛りはありますか。</p><p style="font-size:11.5px;color:var(--g700)">支援内容・体制に応じて個別に設計します。詳細は初回相談でご説明します。</p></div></div>
+    <div style="padding:14px 2px;border-bottom:1px solid var(--line);display:flex;gap:16px"><div class="idx" style="font-size:13px">Q</div><div style="flex:1"><p style="font-size:12.5px;font-weight:700;margin-bottom:4px">一部の業務だけを依頼できますか。</p><p style="font-size:11.5px;color:var(--g700)">可能です。A〜Eの支援区分から、必要な部分だけを組み合わせてご依頼いただけます。</p></div></div>
+    <div style="padding:14px 2px;border-bottom:1px solid var(--line);display:flex;gap:16px"><div class="idx" style="font-size:13px">Q</div><div style="flex:1"><p style="font-size:12.5px;font-weight:700;margin-bottom:4px">採用担当者が不在でも依頼できますか。</p><p style="font-size:11.5px;color:var(--g700)">可能です。社外採用担当としてAIKASUが実務を推進する形での支援も行っています。</p></div></div>
+    <div style="padding:14px 2px;border-bottom:1px solid var(--line);display:flex;gap:16px"><div class="idx" style="font-size:13px">Q</div><div style="flex:1"><p style="font-size:12.5px;font-weight:700;margin-bottom:4px">新卒・中途どちらにも対応できますか。</p><p style="font-size:11.5px;color:var(--g700)">対応可能です。新卒・中途・人材紹介・採用イベントを横断して支援します。</p></div></div>
+    <div style="padding:14px 2px;display:flex;gap:16px"><div class="idx" style="font-size:13px">Q</div><div style="flex:1"><p style="font-size:12.5px;font-weight:700;margin-bottom:4px">契約後、支援内容を見直すことはできますか。</p><p style="font-size:11.5px;color:var(--g700)">可能です。採用状況や課題の変化に応じて、定例改善の中で支援範囲を見直します。</p></div></div>
+  </div>
+
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス ｜ 補足資料</span><span>A-15</span></div>
+</section>
+
+<!-- ============ A16: 会社概要（TBD） ============ -->
+<section class="page">
+  <div class="kicker"><span class="no">APPENDIX 16</span><span class="label">会社概要</span><span class="rule"></span></div>
+  <h1 class="h1">会社概要</h1>
+
+  <div style="flex:1;display:flex;align-items:center">
+    <div style="width:100%;border:1px solid var(--line)">
+      <div class="fieldrow" style="padding:14px 20px"><span class="k">会社名</span><span class="v">ご記入ください</span></div>
+      <div class="fieldrow" style="padding:14px 20px"><span class="k">所在地</span><span class="v">ご記入ください</span></div>
+      <div class="fieldrow" style="padding:14px 20px"><span class="k">設立</span><span class="v">ご記入ください</span></div>
+      <div class="fieldrow" style="padding:14px 20px"><span class="k">代表者</span><span class="v">ご記入ください</span></div>
+      <div class="fieldrow" style="padding:14px 20px"><span class="k">資本金</span><span class="v">ご記入ください</span></div>
+      <div class="fieldrow" style="padding:14px 20px"><span class="k">事業内容</span><span class="v">ご記入ください</span></div>
+      <div class="fieldrow" style="padding:14px 20px;border-bottom:none"><span class="k">URL</span><span class="v">ご記入ください</span></div>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:10px">※ 登記情報・会社実態に基づき、最終版で正確な内容に差し替えてください。</div>
+  <div class="pagefoot"><span class="brand">AIKASU 社外人事サービス ｜ 補足資料</span><span>A-16</span></div>
+</section>
+
+</body>
+</html>
